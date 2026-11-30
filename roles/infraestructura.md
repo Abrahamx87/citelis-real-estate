@@ -1,6 +1,6 @@
 # Rol: Gerente de Infraestructura
 
-**Responsable:** Vane
+**Responsable:** Abraham
 **Carpeta:** `red/`
 
 ## Qué te toca

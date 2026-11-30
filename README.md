@@ -14,8 +14,8 @@ Los datos comunes (roles, red, nombres de equipos, decisiones) están en [CONTEX
 | Rol | Qué hace | Archivo | Carpeta del repo |
 |---|---|---|---|
 | CEO (Moy) | Coordina, organigrama, diagrama final, integra y entrega | [roles/ceo.md](roles/ceo.md) | `documento/` (organigrama) y `red/` (diagrama final) |
-| CISO (Abraham) | Activos, riesgos, controles, plan de incidentes | [roles/ciso.md](roles/ciso.md) | `documento/` e `incidentes/` |
-| Gerente de Infraestructura (Vane) | Red virtual, firewall, filtrado, Wazuh | [roles/infraestructura.md](roles/infraestructura.md) | `red/` |
+| CISO (Vane) | Activos, riesgos, controles, plan de incidentes | [roles/ciso.md](roles/ciso.md) | `documento/` e `incidentes/` |
+| Gerente de Infraestructura (Abraham) | Red virtual, firewall, filtrado, Wazuh | [roles/infraestructura.md](roles/infraestructura.md) | `red/` |
 | Gerente de Aplicaciones (Edgar) | Servidor de la empresa y página con WAF | [roles/aplicaciones.md](roles/aplicaciones.md) | `apps/` |
 
 ## Quién necesita qué de quién

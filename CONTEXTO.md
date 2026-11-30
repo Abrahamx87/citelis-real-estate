@@ -15,8 +15,8 @@
 | Rol | Nombre | Archivo con sus tareas |
 |---|---|---|
 | CEO | Moy | [roles/ceo.md](roles/ceo.md) |
-| CISO | Abraham | [roles/ciso.md](roles/ciso.md) |
-| Gerente de Infraestructura | Vane | [roles/infraestructura.md](roles/infraestructura.md) |
+| CISO | Vane | [roles/ciso.md](roles/ciso.md) |
+| Gerente de Infraestructura | Abraham | [roles/infraestructura.md](roles/infraestructura.md) |
 | Gerente de Aplicaciones | Edgar | [roles/aplicaciones.md](roles/aplicaciones.md) |
 
 ## 3. Qué se pide (resumen del profesor)

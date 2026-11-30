@@ -1,6 +1,6 @@
 # Rol: CISO
 
-**Responsable:** Abraham
+**Responsable:** Vane
 **Carpetas:** `documento/` e `incidentes/`
 
 ## Qué te toca
