@@ -43,7 +43,7 @@
 
 | Equipo | Nombre | IP | Función |
 |---|---|---|---|
-| Firewall/router virtual | fw-citelis | 192.168.10.1 y 192.168.20.1 | pfSense/OPNsense: salida a internet y filtrado entre segmentos |
+| Firewall/router virtual | fw-citelis | 192.168.10.1 y 192.168.20.1 | OPNsense: salida a internet y filtrado entre segmentos |
 | Servidor XDR | srv-wazuh | 192.168.10.10 | Wazuh (manager, indexer y dashboard) |
 | Servidor empresa | srv-citelis | 192.168.10.20 | ERP/ventas, FTP, SSH, base de datos |
 | Cliente 1 | pc-admin | 192.168.20.10 | Administración y finanzas (agente Wazuh) |
