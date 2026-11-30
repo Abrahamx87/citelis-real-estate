@@ -29,9 +29,9 @@
 - Entregables: diagrama de red, documento (organigrama, activos, riesgos, controles), plan de respuesta a incidentes, laboratorio funcional
 
 ## 4. Decisiones tomadas
-- **No usamos router casero.** La red interna se virtualiza con VirtualBox y un firewall virtual (pfSense u OPNsense) que separa los segmentos.
+- **No usamos router casero.** La red interna se virtualiza con VirtualBox y un firewall virtual (OPNsense) que separa los segmentos.
 - **Nube:** Cloudflare para el WAF (plan gratuito: ruleset administrado gratuito, reglas personalizadas y una regla de rate limiting). Necesita un dominio propio. Dominio: **[definir]**
-- **El laboratorio completo corre en UNA computadora anfitriona** (mínimo 16 GB de RAM, ideal 32 GB). Anfitrión: **[definir quién]**. Los demás prueban sus configuraciones en máquinas virtuales propias y luego las replican en el anfitrión.
+- **El laboratorio completo corre en UNA computadora anfitriona** (mínimo 16 GB de RAM, ideal 32 GB). Anfitrión: **Abraham (32 GB de RAM)**. Los demás prueban sus configuraciones en máquinas virtuales propias y luego las replican en el anfitrión.
 - ERP: **[definir, ej. Odoo Community o Dolibarr]**
 
 ## 5. Datos de la red (PROPUESTA INICIAL — ajustar si hace falta, y avisar)

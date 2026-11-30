@@ -3,10 +3,13 @@
 **Responsable:** Abraham
 **Carpeta:** `red/`
 
+## Guía completa paso a paso
+Todo el detalle está en [red/guia-infraestructura.md](../red/guia-infraestructura.md). Esta lista es solo el resumen.
+
 ## Qué te toca
 - [ ] Preparar la computadora anfitriona con [VirtualBox](https://www.virtualbox.org) (con el CEO)
 - [ ] Crear las dos redes internas (`red-servidores` y `red-lan`) y la salida NAT
-- [ ] Instalar y configurar `fw-citelis` con [pfSense](https://www.pfsense.org) u [OPNsense](https://opnsense.org): tres interfaces (WAN, servidores, LAN) con las IPs de `CONTEXTO.md`
+- [ ] Instalar y configurar `fw-citelis` con [OPNsense](https://opnsense.org): tres interfaces (WAN, servidores, LAN) con las IPs de `CONTEXTO.md`
 - [ ] Reglas de filtrado entre segmentos según la tabla de `CONTEXTO.md` (`red/filtrado.md`)
 - [ ] Instalar Wazuh en `srv-wazuh` con el asistente de instalación (guía oficial: [documentation.wazuh.com](https://documentation.wazuh.com))
 - [ ] Instalar el agente Wazuh en `pc-admin` y `pc-ventas` (y apoyar a Aplicaciones con `srv-citelis`)
@@ -27,7 +30,7 @@ Copia y pega esto después de `CONTEXTO.md`:
 ```
 Soy el Gerente de Infraestructura del equipo del proyecto descrito en CONTEXTO.md (Citelis Real Estate). Quiero que me guíes paso a paso, con calma, para:
 1) Crear en VirtualBox las redes internas red-servidores y red-lan, más una salida NAT.
-2) Instalar y configurar fw-citelis con pfSense u OPNsense (la que me recomiendes, explicándome por qué), con las IPs y las reglas de la tabla de filtrado de CONTEXTO.md.
+2) Instalar y configurar fw-citelis con OPNsense, con las IPs y las reglas de la tabla de filtrado de CONTEXTO.md.
 3) Instalar Wazuh (all-in-one con el asistente de instalación) en srv-wazuh y conectar agentes desde pc-admin, pc-ventas y srv-citelis.
 4) Probar que el filtrado funciona (qué debe pasar y qué debe bloquearse) con comandos de prueba.
 5) Preparar un borrador de diagrama de red que pueda pasar a diagrams.net.
