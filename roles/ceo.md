@@ -19,7 +19,7 @@
 - Aplicaciones: servicios que corren en el servidor y datos de la página
 
 ## Prompt para tu IA
-Copia y pega esto después de `CONTEXTO.md`:
+Dile esto a tu IA después de que lea `CONTEXTO.md` del repo (si no puede abrirlo, pégalo):
 
 ```
 Soy el CEO del equipo del proyecto descrito en CONTEXTO.md (Citelis Real Estate). Quiero que me ayudes con:

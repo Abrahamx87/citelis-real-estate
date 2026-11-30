@@ -1,7 +1,8 @@
 # CONTEXTO.md — Citelis Real Estate
 
-> **Pega este archivo al inicio de cada chat con tu IA**, junto con el prompt de tu rol (carpeta `roles/`).
-> Así todos trabajamos con los mismos nombres, IPs y decisiones.
+> **No hace falta descargar ni pegar este archivo.** Todo el equipo tiene acceso al repositorio: al empezar un chat, dile a tu IA (Claude u otra con acceso al repo) que **lea `CONTEXTO.md` y revise qué hay de nuevo** (por ejemplo `bitacora.md` y los últimos cambios), y luego pásale el prompt de tu rol (carpeta `roles/`).
+> Si tu IA no puede abrir el repo, entonces sí pega el contenido de este archivo en el chat.
+> Así todos trabajamos con los mismos nombres, IPs y decisiones, siempre actualizados.
 > Si algo cambia, se actualiza AQUÍ primero y luego se avisa al equipo.
 
 ## 1. Proyecto

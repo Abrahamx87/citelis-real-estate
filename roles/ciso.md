@@ -16,7 +16,7 @@
 - Infraestructura: cómo quedó la red y qué detecta Wazuh
 
 ## Prompt para tu IA
-Copia y pega esto después de `CONTEXTO.md`:
+Dile esto a tu IA después de que lea `CONTEXTO.md` del repo (si no puede abrirlo, pégalo):
 
 ```
 Soy el CISO del equipo del proyecto descrito en CONTEXTO.md (Citelis Real Estate, inmobiliaria). Quiero que me ayudes con:

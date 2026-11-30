@@ -5,8 +5,8 @@ Los datos comunes (roles, red, nombres de equipos, decisiones) están en [CONTEX
 
 ## Cómo empezar (todos)
 1. Abre un chat nuevo con tu IA de preferencia.
-2. Pega el contenido de [CONTEXTO.md](CONTEXTO.md).
-3. Abre el archivo de tu rol en `roles/` y pega el **prompt** que trae.
+2. Dile a tu IA que **lea [CONTEXTO.md](CONTEXTO.md) del repositorio y revise qué hay de nuevo** (no hace falta descargarlo ni pegarlo; si tu IA no puede abrir el repo, pega su contenido).
+3. Abre el archivo de tu rol en `roles/` y pásale el **prompt** que trae.
 4. Trabaja con tu IA, pidiéndole que te explique cada paso.
 5. Prueba lo que hiciste, súbelo a tu carpeta y anótalo en [bitacora.md](bitacora.md).
 
@@ -53,7 +53,7 @@ CISO + Aplicaciones + Infraestructura ──▶ CEO (integra y entrega)
 ## Estructura del repo
 ```
 ├── README.md          este plan
-├── CONTEXTO.md        datos comunes (se pega en cada chat con la IA)
+├── CONTEXTO.md        datos comunes (la IA lo lee del repo en cada chat)
 ├── bitacora.md        registro de lo que hace cada quien
 ├── roles/             tareas y prompt de cada rol
 ├── documento/         organigrama, activos, riesgos, controles

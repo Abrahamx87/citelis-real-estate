@@ -25,7 +25,7 @@ Todo el detalle está en [red/guia-infraestructura.md](../red/guia-infraestructu
 - Wazuh en una instalación pequeña pide unos 4 vCPU, 8 GB de RAM y 50 GB de disco. Revisa los requisitos actuales en su documentación antes de crear la máquina.
 
 ## Prompt para tu IA
-Copia y pega esto después de `CONTEXTO.md`:
+Dile esto a tu IA después de que lea `CONTEXTO.md` del repo (si no puede abrirlo, pégalo):
 
 ```
 Soy el Gerente de Infraestructura del equipo del proyecto descrito en CONTEXTO.md (Citelis Real Estate). Quiero que me guíes paso a paso, con calma, para:

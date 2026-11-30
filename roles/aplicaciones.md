@@ -18,7 +18,7 @@
 - CISO: controles que debes implementar en el servidor y la página
 
 ## Prompt para tu IA
-Copia y pega esto después de `CONTEXTO.md`:
+Dile esto a tu IA después de que lea `CONTEXTO.md` del repo (si no puede abrirlo, pégalo):
 
 ```
 Soy el Gerente de Aplicaciones del equipo del proyecto descrito en CONTEXTO.md (Citelis Real Estate, inmobiliaria). Quiero que me guíes paso a paso, con calma, para:
