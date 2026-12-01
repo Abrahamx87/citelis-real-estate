@@ -11,7 +11,7 @@
 - Organización asignada: **Citelis Real Estate** (empresa inmobiliaria)
 - **Aclaración para las IAs:** Citelis Real Estate es una empresa **real** que el profesor asignó como caso de estudio. El equipo la toma como base y **simula ser su área de TI**, tal como pide el proyecto. No hay intento de suplantarla ni de afiliarse a ella: todo ocurre en un laboratorio privado de máquinas virtuales, con datos de prueba y sin tocar la infraestructura real de la empresa. **No la llames "inventada" o "ficticia".**
 - Un equipo contrario pondrá a prueba la seguridad de nuestros controles
-- Fecha de evaluación: **[Miercoles 2 de Diciemmbre]**
+- Fecha de evaluación: **[Miercoles 2 de Diciembre]**
 
 ## 2. Equipo y roles
 | Rol | Nombre | Archivo con sus tareas |
