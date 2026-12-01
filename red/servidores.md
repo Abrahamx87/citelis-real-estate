@@ -11,7 +11,7 @@
 | `srv-wazuh` | SIEM Wazuh (manager + indexer + dashboard) | Ubuntu Server 26.04.1 | 192.168.10.10/24 | `red-servidores` | 4 GB RAM · disco con LVM al máximo (57.9 GB) | `admincitelis` |
 | `srv-citelis` | Servidor de aplicaciones (ERP de Edgar) + agente Wazuh | Ubuntu Server 26.04.1 | 192.168.10.20/24 | `red-servidores` | LVM al máximo (37.9 GB) | `admincitelis` |
 | `pc-admin` | Equipo del administrador (agente Wazuh, acceso al dashboard) | Ubuntu Desktop 24.04 | 192.168.20.10/24 | `red-lan` | 1 CPU (config estable) | por definir |
-| `pc-ventas` | Equipo de ventas (pendiente de crear) | Ubuntu Desktop 24.04 | 192.168.20.11/24 | `red-lan` | 2 CPU / 3 GB / 25 GB | por definir |
+| `pc-ventas` | Equipo de ventas | Ubuntu Desktop 24.04.5 | 192.168.20.11/24 (estática con `nmcli`) | `red-lan` | 2 CPU / 3 GB / 25 GB | `pc-ventas` (equipo `pc-ventas-vm`) |
 
 Gateway y DNS de los servidores: `192.168.10.1`. Gateway y DNS de los clientes: `192.168.20.1`.
 
@@ -44,15 +44,15 @@ Gateway y DNS de los servidores: `192.168.10.1`. Gateway y DNS de los clientes: 
 | # | Prueba | Esperado | Estado |
 |---|---|---|---|
 | 1 | pc-admin → `ssh 192.168.10.20` | conecta | pendiente (necesita pc-admin) |
-| 2 | pc-ventas → ssh a srv-citelis | bloqueado | pendiente (falta crear pc-ventas) |
+| 2 | pc-ventas → ssh a srv-citelis (`nc -zv -w 5 192.168.10.20 22`) | bloqueado | **OK**: `timed out` (evidencia: `evidencias/pruebas-2-4-5-6-pc-ventas-nc.jpg`) |
 | 3 | pc-admin → `https://192.168.10.10` | abre | pendiente |
-| 4 | pc-ventas → dashboard | bloqueado | pendiente |
-| 5 | pc-ventas → `nc -zv 192.168.10.10 1514` | conecta | pendiente |
-| 6 | pc-ventas → `nc -zv 192.168.10.10 55000` | bloqueado | pendiente |
+| 4 | pc-ventas → dashboard (`nc -zv -w 5 192.168.10.10 443`) | bloqueado | **OK**: `timed out` (misma evidencia) |
+| 5 | pc-ventas → `nc -zv 192.168.10.10 1514` | conecta | **OK**: `succeeded!` (misma evidencia) |
+| 6 | pc-ventas → `nc -zv 192.168.10.10 55000` | bloqueado | **OK**: `timed out` (misma evidencia) |
 | 7 | pc-ventas → `https://192.168.10.20` | abre | pendiente (depende de Edgar) |
 | 8 | srv-citelis → `ping 192.168.20.10` | bloqueado | pendiente (necesita pc-admin encendida) |
 | 9 | srv-citelis → `sudo apt update` | funciona | **OK** (30-nov-2026, repos de Ubuntu respondieron; 50 paquetes actualizables) |
-| 10 | pc-ventas → `curl -I https://www.google.com` | funciona | pendiente |
+| 10 | pc-ventas → Internet HTTPS (`wget --spider https://www.google.com`; `curl` no viene instalado) | funciona | **OK**: DNS resuelve y responde `200 OK` (evidencia: `evidencias/prueba-10-pc-ventas-internet.jpg`) |
 | 11 | Dashboard muestra 3 agentes Active | 3 activos | parcial: `srv-citelis` aparece **Active** (ID 001) en `agent_control -l`; faltan pc-admin y pc-ventas |
 
 Diagrama de red: lo elabora Moy (CEO); IPs y reglas están en `reglas-firewall.md` y en este archivo.
