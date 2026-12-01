@@ -7,10 +7,10 @@
 
 | VM | Rol | SO | IP | Red interna | RAM / CPU / Disco | Usuario |
 |---|---|---|---|---|---|---|
-| `fw-citelis` | Firewall / router (OPNsense 26.7) | OPNsense 26.7 | WAN 10.0.2.15 (NAT) · SERVIDORES 192.168.10.1 · LAN 192.168.20.1 | NAT + `red-servidores` + `red-lan` | ver guía | root |
-| `srv-wazuh` | SIEM Wazuh (manager + indexer + dashboard) | Ubuntu Server 26.04.1 | 192.168.10.10/24 | `red-servidores` | 4 GB RAM · disco con LVM al máximo (57.9 GB) | `admincitelis` |
-| `srv-citelis` | Servidor de aplicaciones (ERP de Edgar) + agente Wazuh | Ubuntu Server 26.04.1 | 192.168.10.20/24 | `red-servidores` | LVM al máximo (37.9 GB) | `admincitelis` |
-| `pc-admin` | Equipo del administrador (agente Wazuh, acceso al dashboard) | Ubuntu Desktop 24.04 | 192.168.20.10/24 | `red-lan` | 1 CPU (config estable) | por definir |
+| `fw-citelis` | Firewall / router (OPNsense 26.7) | OPNsense 26.7 | WAN 10.0.2.15 (NAT) · SERVIDORES 192.168.10.1 · LAN 192.168.20.1 | NAT + `red-servidores` + `red-lan` | 2 GB RAM (2048 MB) · 1 CPU · 16 GB | root |
+| `srv-wazuh` | SIEM Wazuh (manager + indexer + dashboard) | Ubuntu Server 26.04.1 | 192.168.10.10/24 | `red-servidores` | 8 GB RAM (8192 MB) · 4 CPU · disco con LVM al máximo (57.9 GB) | `admincitelis` |
+| `srv-citelis` | Servidor de aplicaciones (ERP de Edgar) + agente Wazuh | Ubuntu Server 26.04.1 | 192.168.10.20/24 | `red-servidores` | 4 GB RAM (4096 MB) · 2 CPU · disco con LVM al máximo (37.9 GB) | `admincitelis` |
+| `pc-admin` | Equipo del administrador (agente Wazuh, acceso al dashboard) | Ubuntu Desktop 24.04 | 192.168.20.10/24 | `red-lan` | 3 GB RAM (3072 MB) · 1 CPU (config estable) · 25 GB | `vboxuser` |
 | `pc-ventas` | Equipo de ventas | Ubuntu Desktop 24.04.5 | 192.168.20.11/24 (estática con `nmcli`) | `red-lan` | 2 CPU / 3 GB / 25 GB | `pc-ventas` (equipo `pc-ventas-vm`) |
 
 Gateway y DNS de los servidores: `192.168.10.1`. Gateway y DNS de los clientes: `192.168.20.1`.
@@ -53,7 +53,7 @@ Gateway y DNS de los servidores: `192.168.10.1`. Gateway y DNS de los clientes: 
 | 8 | srv-citelis → `ping 192.168.20.10` | bloqueado | pendiente (necesita pc-admin encendida) |
 | 9 | srv-citelis → `sudo apt update` | funciona | **OK** (30-nov-2026, repos de Ubuntu respondieron; 50 paquetes actualizables) |
 | 10 | pc-ventas → Internet HTTPS (`wget --spider https://www.google.com`; `curl` no viene instalado) | funciona | **OK**: DNS resuelve y responde `200 OK` (evidencia: `evidencias/prueba-10-pc-ventas-internet.jpg`) |
-| 11 | Dashboard muestra 3 agentes Active | 3 activos | parcial: `srv-citelis` aparece **Active** (ID 001) en `agent_control -l`; `pc-ventas` ya tiene el agente instalado y `active` (2026-12-01); falta verlo en el dashboard y `pc-admin` |
+| 11 | Dashboard muestra 3 agentes Active | 3 activos | parcial (2026-12-01, `agent_control -l`): `srv-citelis` (001) y `pc-ventas` (002) **Active**; `pc-admin` (003) **Pending** hasta reiniciar su agente; falta confirmarlo y verlo en el dashboard |
 
 Diagrama de red: lo elabora Moy (CEO); IPs y reglas están en `reglas-firewall.md` y en este archivo.
 
@@ -66,3 +66,31 @@ Nota: `srv-wazuh` y `srv-citelis` están en el mismo segmento L2, así que el tr
 | `fw-citelis` | `reglas-base` | Reglas LAN-1..7 y SRV-1..3 aplicadas, pf activo |
 | `srv-wazuh` | `wazuh-instalado-con-agente` | Wazuh 4.14.11 instalado y funcionando |
 | `srv-citelis` | `citelis-instalado-con-agente` | Ubuntu + agente Wazuh conectado |
+
+## Memoria y operación del laboratorio (lecciones del 2026-12-01)
+
+La laptop de Abraham tiene 32 GB y corre las 5 VMs a la vez (valores leídos de VirtualBox, `VBoxManage showvminfo`):
+
+| VM | RAM | CPU |
+|---|---|---|
+| `fw-citelis` | 2048 MB | 1 |
+| `srv-wazuh` | 8192 MB | 4 |
+| `srv-citelis` | 4096 MB | 2 |
+| `pc-admin` | 3072 MB | 1 |
+| `pc-ventas` | 3072 MB | 2 |
+| **Total** | **20 480 MB (~20 GB)** | 10 |
+
+Con las 5 encendidas, Windows tenía solo ~3.3 GB libres. (Antes este archivo decía 4 GB para `srv-wazuh`; el valor real configurado es 8192 MB.)
+
+Lecciones:
+
+1. **RAM sobreasignada.** ~20 GB de VMs en una laptop de 32 GB: si las 5 arrancan a la vez, el equipo se satura (`pc-admin` con pantalla negra, servicios `FAILED` por tiempo de espera en el arranque).
+2. **Arranque escalonado y con cargador.** Encender una por una y esperar el login de cada una: `fw-citelis`, `srv-wazuh`, `srv-citelis`, `pc-ventas` y al final `pc-admin`. La laptop siempre conectada al cargador (llegó a bajar de 97 % a 37 % en ~25 min).
+3. **El manager de Wazuh puede quedar caído tras un arranque saturado.** Síntoma: `wazuh-manager` en `failed` y `agent_control -l` con "Error querying Wazuh DB" y agentes en `Unknown`. Solución en `srv-wazuh`:
+   ```bash
+   sudo systemctl is-active wazuh-manager
+   sudo systemctl restart wazuh-manager
+   sudo systemctl is-active wazuh-manager
+   sudo /var/ossec/bin/agent_control -l
+   ```
+   Tras el reinicio los agentes salen primero `Disconnected` y pasan a `Active` cuando reconectan.
