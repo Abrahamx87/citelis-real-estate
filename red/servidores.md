@@ -53,7 +53,7 @@ Gateway y DNS de los servidores: `192.168.10.1`. Gateway y DNS de los clientes: 
 | 8 | srv-citelis → `ping 192.168.20.10` | bloqueado | pendiente (necesita pc-admin encendida) |
 | 9 | srv-citelis → `sudo apt update` | funciona | **OK** (30-nov-2026, repos de Ubuntu respondieron; 50 paquetes actualizables) |
 | 10 | pc-ventas → Internet HTTPS (`wget --spider https://www.google.com`; `curl` no viene instalado) | funciona | **OK**: DNS resuelve y responde `200 OK` (evidencia: `evidencias/prueba-10-pc-ventas-internet.jpg`) |
-| 11 | Dashboard muestra 3 agentes Active | 3 activos | parcial: `srv-citelis` aparece **Active** (ID 001) en `agent_control -l`; faltan pc-admin y pc-ventas |
+| 11 | Dashboard muestra 3 agentes Active | 3 activos | parcial: `srv-citelis` aparece **Active** (ID 001) en `agent_control -l`; `pc-ventas` ya tiene el agente instalado y `active` (2026-12-01); falta verlo en el dashboard y `pc-admin` |
 
 Diagrama de red: lo elabora Moy (CEO); IPs y reglas están en `reglas-firewall.md` y en este archivo.
 

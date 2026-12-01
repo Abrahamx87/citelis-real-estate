@@ -11,6 +11,16 @@ Estado real configurado el 2026-11-30. Sigue el diseño de [guia-infraestructura
 
 Hostname: `fw-citelis`. Unbound DNS escucha en LAN y SERVIDORES. NAT saliente: automático.
 
+**DNS (ajuste del 2026-12-01):** Unbound resolvía desde los servidores raíz y se saturaba (~4 s por consulta); los clientes daban "Temporary failure in name resolution". Se agregó el reenvío a la DNS de VirtualBox con el archivo `/usr/local/etc/unbound.opnsense.d/fwd.conf`:
+
+```
+forward-zone:
+ name: "."
+ forward-addr: 10.0.2.3
+```
+
+Aplicar con `configctl unbound restart`. Con esto la consulta tarda ~150 ms.
+
 ## Alias
 | Alias | Tipo | Valor |
 |---|---|---|
