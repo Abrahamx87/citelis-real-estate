@@ -1,3 +1,4 @@
+[bitacora-entrada.md](https://github.com/user-attachments/files/35649188/bitacora-entrada.md)
 # Bitácora del proyecto
 
 Anota aquí cada avance. Una fila por cosa hecha. Es parte de la documentación.
@@ -13,3 +14,5 @@ Anota aquí cada avance. Una fila por cosa hecha. Es parte de la documentación.
 | 2026-11-30 | Abraham (Infraestructura) | Claude | Aclaré en `CONTEXTO.md` que Citelis Real Estate es una empresa real asignada por el profesor y que el equipo simula ser su área de TI (la IA de otro integrante la había llamado "inventada"). Inicié la VM `pc-admin` (Ubuntu Desktop 24.04.5, instalación desatendida de VirtualBox) | `CONTEXTO.md`, VirtualBox | Terminar la instalación de `pc-admin` y pasarla a `red-lan` con IP `192.168.20.10` |
 | 2026-11-30 | Abraham (Infraestructura) | Claude | Cambié el flujo de trabajo con la IA: ya no hay que descargar ni pegar `CONTEXTO.md`; cada integrante le pide a su IA que lea el repo y revise qué hay de nuevo (pegarlo solo si la IA no puede abrir el repo). Actualicé `CONTEXTO.md`, `README.md` y los 4 archivos de `roles/` | `CONTEXTO.md`, `README.md`, `roles/*.md` | Avisar al equipo del cambio |
 | 2026-11-30 | Abraham (Infraestructura) | Claude | Creé `pc-admin` (Ubuntu 24.04.5 Desktop, `vboxuser`, red interna `red-lan`). Al pasarla a `red-lan` el kernel se trababa (RCU stalls); probé memoria de video 128 MB y paravirtualización Hyper-V sin éxito. Quedó estable con **1 CPU + paravirtualización Ninguno + PAE/NX**. Con IP 192.168.20.10/24 (gw/DNS 192.168.20.1) cargó el login de OPNsense en https://192.168.20.1 | VirtualBox → Configuración → Sistema (CPU, Aceleración); Ubuntu → Settings → Network → IPv4 Manual | Cambiar contraseña root de OPNsense; configurar panel (hostname, SERVIDORES, DNS, aliases, reglas); probar si 2 CPU es estable (la VM va lenta) |
+[Uploading bitacora-entrada.md…]()
+| 2026-11-30 | Moy (CEO) | Organigrama de Citelis Real Estate (propuesta base, áreas alineadas a CONTEXTO.md) | `documento/organigrama.md`, `documento/organigrama.png` | Claude |
