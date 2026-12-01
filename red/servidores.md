@@ -1,0 +1,68 @@
+# Servidores del laboratorio (Infraestructura)
+
+> Responsable: Abraham (Infraestructura). Todo corre en VirtualBox 7.2.22 sobre la laptop de Abraham.
+> **No se guardan contraseñas en este repositorio.** El usuario administrador de ambos servidores es `admincitelis`; la contraseña la conoce solo Abraham. La contraseña del dashboard de Wazuh se genera al instalar y se guarda fuera del repo.
+
+## Resumen
+
+| VM | Rol | SO | IP | Red interna | RAM / CPU / Disco | Usuario |
+|---|---|---|---|---|---|---|
+| `fw-citelis` | Firewall / router (OPNsense 26.7) | OPNsense 26.7 | WAN 10.0.2.15 (NAT) · SERVIDORES 192.168.10.1 · LAN 192.168.20.1 | NAT + `red-servidores` + `red-lan` | ver guía | root |
+| `srv-wazuh` | SIEM Wazuh (manager + indexer + dashboard) | Ubuntu Server 26.04.1 | 192.168.10.10/24 | `red-servidores` | 4 GB RAM · disco con LVM al máximo (57.9 GB) | `admincitelis` |
+| `srv-citelis` | Servidor de aplicaciones (ERP de Edgar) + agente Wazuh | Ubuntu Server 26.04.1 | 192.168.10.20/24 | `red-servidores` | LVM al máximo (37.9 GB) | `admincitelis` |
+| `pc-admin` | Equipo del administrador (agente Wazuh, acceso al dashboard) | Ubuntu Desktop 24.04 | 192.168.20.10/24 | `red-lan` | 1 CPU (config estable) | por definir |
+| `pc-ventas` | Equipo de ventas (pendiente de crear) | Ubuntu Desktop 24.04 | 192.168.20.11/24 | `red-lan` | 2 CPU / 3 GB / 25 GB | por definir |
+
+Gateway y DNS de los servidores: `192.168.10.1`. Gateway y DNS de los clientes: `192.168.20.1`.
+
+## srv-wazuh (192.168.10.10)
+
+- Instalación: Ubuntu Server 26.04.1, OpenSSH instalado, sin snaps, sin Ubuntu Pro, IP estática manual, volumen lógico `ubuntu-lv` ampliado al máximo.
+- Wazuh **4.14.11** todo-en-uno:
+  ```bash
+  curl -sO https://packages.wazuh.com/4.14/wazuh-install.sh
+  bash ./wazuh-install.sh -a
+  ```
+  Tardó cerca de 55 min en estas VMs. Log: `/var/log/wazuh-install.log`.
+- Dashboard: `https://192.168.10.10:443` (usuario `admin`; solo accesible desde `pc-admin` por la regla LAN-2).
+- Puertos que usa: 1514/tcp (agentes), 1515/tcp (registro de agentes), 443/tcp (dashboard), 55000/tcp (API; bloqueado para clientes).
+- Verificación de agentes en el manager: `/var/ossec/bin/agent_control -l`.
+
+## srv-citelis (192.168.10.20)
+
+- Instalación: Ubuntu Server 26.04.1, OpenSSH, IP estática manual, volumen lógico al máximo.
+- Agente Wazuh 4.14.11 (misma versión que el manager):
+  ```bash
+  wget -O w.deb https://packages.wazuh.com/4.x/apt/pool/main/w/wazuh-agent/wazuh-agent_4.14.11-1_amd64.deb
+  sudo WAZUH_MANAGER=192.168.10.10 dpkg -i ./w.deb
+  sudo systemctl enable --now wazuh-agent
+  ```
+- Aquí instala Edgar el ERP/aplicación; puertos pendientes de acordar en `apps/servicios-y-puertos.md`.
+
+## Estado de las pruebas de filtrado (Fase 7 de la guía)
+
+| # | Prueba | Esperado | Estado |
+|---|---|---|---|
+| 1 | pc-admin → `ssh 192.168.10.20` | conecta | pendiente (necesita pc-admin) |
+| 2 | pc-ventas → ssh a srv-citelis | bloqueado | pendiente (falta crear pc-ventas) |
+| 3 | pc-admin → `https://192.168.10.10` | abre | pendiente |
+| 4 | pc-ventas → dashboard | bloqueado | pendiente |
+| 5 | pc-ventas → `nc -zv 192.168.10.10 1514` | conecta | pendiente |
+| 6 | pc-ventas → `nc -zv 192.168.10.10 55000` | bloqueado | pendiente |
+| 7 | pc-ventas → `https://192.168.10.20` | abre | pendiente (depende de Edgar) |
+| 8 | srv-citelis → `ping 192.168.20.10` | bloqueado | pendiente (necesita pc-admin encendida) |
+| 9 | srv-citelis → `sudo apt update` | funciona | **OK** (30-nov-2026, repos de Ubuntu respondieron; 50 paquetes actualizables) |
+| 10 | pc-ventas → `curl -I https://www.google.com` | funciona | pendiente |
+| 11 | Dashboard muestra 3 agentes Active | 3 activos | parcial: `srv-citelis` aparece **Active** (ID 001) en `agent_control -l`; faltan pc-admin y pc-ventas |
+
+Diagrama de red: lo elabora Moy (CEO); IPs y reglas están en `reglas-firewall.md` y en este archivo.
+
+Nota: `srv-wazuh` y `srv-citelis` están en el mismo segmento L2, así que el tráfico entre ellos (1514/1515) no pasa por el firewall; la regla LAN-4 se valida desde pc-admin / pc-ventas.
+
+## Snapshots de VirtualBox (puntos de regreso)
+
+| VM | Snapshot | Contenido |
+|---|---|---|
+| `fw-citelis` | `reglas-base` | Reglas LAN-1..7 y SRV-1..3 aplicadas, pf activo |
+| `srv-wazuh` | `wazuh-instalado-con-agente` | Wazuh 4.14.11 instalado y funcionando |
+| `srv-citelis` | `citelis-instalado-con-agente` | Ubuntu + agente Wazuh conectado |
