@@ -48,7 +48,7 @@ CISO + Aplicaciones + Infraestructura ──▶ CEO (integra y entrega)
 | 1 | Repo listo, roles asignados, activos y organigrama, anfitrión del laboratorio definido |
 | 2 | Diagrama de red, riesgos y controles; firewall y Wazuh montados; dominio y Cloudflare listos |
 | 3 | Servidor de la empresa, clientes con agente, página con WAF |
-| 3 | Filtrado final, plan de incidentes, pruebas y ensayo de ataque |
+| 4| Filtrado final, plan de incidentes, pruebas y ensayo de ataque |
 
 ## Estructura del repo
 ```
