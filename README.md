@@ -45,10 +45,10 @@ CISO + Aplicaciones + Infraestructura ──▶ CEO (integra y entrega)
 ## Cronograma (llenar con fechas reales)
 | dia | Meta |
 |---|---|
-| 1 | Repo listo, roles asignados, activos y organigrama, anfitrión del laboratorio definido |
-| 2 | Diagrama de red, riesgos y controles; firewall y Wazuh montados; dominio y Cloudflare listos |
-| 3 | Servidor de la empresa, clientes con agente, página con WAF |
-| 4| Filtrado final, plan de incidentes, pruebas y ensayo de ataque |
+|   Lunes 30 nov | Repo listo, roles asignados, activos y organigrama, anfitrión del laboratorio definido |
+| martes 1 dic | Diagrama de red, riesgos y controles; firewall y Wazuh montados; dominio y Cloudflare listos |
+| martes 1 dic | Servidor de la empresa, clientes con agente, página con WAF |
+| martes 1 dic| Filtrado final, plan de incidentes, pruebas y ensayo de ataque |
 
 ## Estructura del repo
 ```
