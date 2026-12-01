@@ -3,6 +3,8 @@
 > **Última actualización:** 2026-12-01, 13:10 · **Responsable:** Abraham (Infraestructura) · **Evaluación:** miércoles 2 de diciembre de 2026.
 > **Sin contraseñas en este archivo.** Todo lo que aquí aparece se verificó el 2026-12-01 en la laptop de Abraham (VirtualBox 7.2.22, Windows 11).
 
+> **ATENCIÓN, actualización del 2026-12-01 (tarde): las VMs de la laptop de Abraham se borraron**, por decisión de Abraham, junto con las ISOs e instaladores de `C:\Lab-Citelis`. Se apagaron las 5 VMs y se eliminaron con `VBoxManage unregistervm <vm> --delete`; el port-forward `panel-opnsense` desapareció con ellas. **Ya no existe el camino A** (no hay carpeta `VMs` que mover) y no hay `.ova` ni otra copia: para tener laboratorio hay que **reconstruirlo (camino B)**, varias horas. Las secciones 0, 1, 3 y 6 describen el estado **anterior** al borrado y sirven como especificación de lo que hay que volver a montar. La ISO de Ubuntu Server 26.04.1 sigue en `Descargas`; las demás se vuelven a descargar (sección 2). Siguen existiendo este repositorio y `C:\Lab-Citelis\Documentacion`.
+
 ## 0. Resumen de 30 segundos
 
 a) Todo el laboratorio vive **en la laptop de Abraham**, en `C:\Lab-Citelis`. El repositorio solo tiene la **documentación**; las VMs (93.4 GB) **no** están en el repo.

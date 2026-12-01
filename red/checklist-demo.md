@@ -1,6 +1,8 @@
 # Checklist de la demo (Infraestructura)
 
 > Responsable: Abraham. El laboratorio debe estar **encendido y en vivo 20-30 min antes** de la presentación. Sin contraseñas en este archivo.
+>
+> **Nota del 2026-12-01:** ese día las VMs se borraron de la laptop de Abraham. Esta checklist aplica cuando el laboratorio se reconstruya (ver `red/retomar-desde-otro-equipo.md`, camino B).
 
 ## 1. Antes de encender
 
