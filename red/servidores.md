@@ -1,5 +1,7 @@
 # Servidores del laboratorio (Infraestructura)
 
+> 🕓 **Histórico (laptop con VirtualBox).** Los tamaños, IPs de los servidores y la lista de pruebas siguen siendo la referencia de diseño; los snapshots de VirtualBox y los comandos `VBoxManage` ya no aplican. Estado y pruebas **vigentes** (Scaleway): [laboratorio/pruebas-y-evidencias.md](../laboratorio/pruebas-y-evidencias.md), [laboratorio/wazuh.md](../laboratorio/wazuh.md) y [laboratorio/arquitectura.md §2](../laboratorio/arquitectura.md).
+
 > Responsable: Abraham (Infraestructura). Todo corre en VirtualBox 7.2.22 sobre la laptop de Abraham.
 > **No se guardan contraseñas en este repositorio.** El usuario administrador de ambos servidores es `admincitelis`; la contraseña la conoce solo Abraham. La contraseña del dashboard de Wazuh se genera al instalar y se guarda fuera del repo.
 

@@ -1,5 +1,7 @@
 # Checklist de la demo (Infraestructura)
 
+> 🕓 **Histórico (laptop con VirtualBox).** La **estructura** del checklist (encendido escalonado, verificación, qué mostrar, apagado ordenado) sigue siendo buena práctica. Los pasos concretos para el laboratorio **vigente** están en [laboratorio/acceso-y-operacion.md §4](../laboratorio/acceso-y-operacion.md#4-encendido-apagado-y-respaldos): encendido con `30-redes-y-vms.sh --arrancar-escalonado` y apagado con `virsh shutdown`. Las máquinas **no** encienden solas tras reiniciar `vm-citelis`.
+
 > Responsable: Abraham. El laboratorio debe estar **encendido y en vivo 20-30 min antes** de la presentación. Sin contraseñas en este archivo.
 >
 > **Nota del 2026-12-01:** ese día las VMs se borraron de la laptop de Abraham. Esta checklist aplica cuando el laboratorio se reconstruya (ver `red/retomar-desde-otro-equipo.md`, camino B).

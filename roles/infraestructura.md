@@ -1,10 +1,25 @@
 # Rol: Gerente de Infraestructura
 
 **Responsable:** Abraham
-**Carpeta:** `red/`
+**Carpetas:** `laboratorio/` (documentación vigente) y `red/` (diagrama, reglas e historial)
 
-## Guía completa paso a paso
-Todo el detalle está en [red/guia-infraestructura.md](../red/guia-infraestructura.md). Esta lista es solo el resumen.
+## Ruta de lectura (en este orden)
+1. [CONTEXTO.md](../CONTEXTO.md): datos comunes.
+2. [laboratorio/README.md](../laboratorio/README.md) y [arquitectura.md](../laboratorio/arquitectura.md): capas L0/L1/L2, recursos y decisiones.
+3. [laboratorio/redes-y-firewall.md](../laboratorio/redes-y-firewall.md): redes, MACs, alias, las 10 reglas y la matriz.
+4. [laboratorio/wazuh.md](../laboratorio/wazuh.md): instalación, independencia y agentes.
+5. [laboratorio/acceso-y-operacion.md](../laboratorio/acceso-y-operacion.md): acceso, secretos, encendido escalonado y qué no tocar.
+6. [laboratorio/despliegue-paso-a-paso.md](../laboratorio/despliegue-paso-a-paso.md): scripts, orden y criterios de salida.
+7. [laboratorio/pruebas-y-evidencias.md](../laboratorio/pruebas-y-evidencias.md) y [problemas-conocidos.md](../laboratorio/problemas-conocidos.md).
+8. [laboratorio/recursos.md](../laboratorio/recursos.md): versiones, SHA-256, enlaces oficiales y preguntas de defensa.
+
+Ruta completa por rol: [INDICE.md](../INDICE.md).
+
+## Estado actual (1-dic, noche)
+La infraestructura **está desplegada y probada** en Scaleway: cinco invitados con KVM/libvirt, `fw-citelis` con las 10 reglas, Wazuh 4.14.11 con 3 agentes *Active*, acceso de instalación retirado, y las 11 pruebas de filtrado más V1/V4/V5/V6/V8 en `OK`. **Pendiente tuyo:** V2/V3/V4 (comparación)/V7/V9 con el operador, decidir el respaldo de los discos, definir `ufw` de los servidores con Aplicaciones y el CISO, y preparar el ensayo de ataque. Los pasos de abajo describen el **primer montaje en laptop con VirtualBox** y se conservan como historial.
+
+## Guía del primer montaje (histórica, VirtualBox en laptop)
+Todo el detalle del primer montaje está en [red/guia-infraestructura.md](../red/guia-infraestructura.md). Esta lista es solo el resumen. Para el laboratorio vigente usa la carpeta [laboratorio/](../laboratorio/README.md).
 
 ## Qué te toca
 - [ ] Preparar la computadora anfitriona con [VirtualBox](https://www.virtualbox.org) (con el CEO)

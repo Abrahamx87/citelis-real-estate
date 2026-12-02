@@ -1,12 +1,12 @@
 # Reconstrucción de Citelis en Scaleway
 
-Estado del 1 de diciembre de 2026, hora de Morelia. Las cinco VMs del montaje de la laptop se retiraron al cerrar esa etapa, según la [bitácora](../bitacora.md). El equipo está preparando una reconstrucción en un servidor dedicado Scaleway Elastic Metal EM-B112X-SSD.
+Estado del 1 de diciembre de 2026, hora de Morelia (actualizado por la noche). Las cinco VMs del montaje de la laptop se retiraron al cerrar esa etapa, según la [bitácora](../bitacora.md). **La reconstrucción en el servidor dedicado Scaleway Elastic Metal EM-B112X-SSD ya está desplegada y probada**: los cinco invitados corren, el firewall aplica sus 10 reglas, Wazuh tiene los tres agentes *Active* y las 11 pruebas de filtrado pasaron. **Cómo funciona todo, con detalle: [laboratorio/README.md](../laboratorio/README.md).**
 
 ## Topología
 
 El servidor físico usa KVM/libvirt y aloja dos VMs de proyecto hermanas. Citelis dispone de `vm-citelis` (`10.10.1.2/30`, 48 GiB asignados, 10 vCPU y disco de 300 GiB). INJUVE tiene su propia VM y redes. El portal público de Citelis se aloja fuera del servidor.
 
-| Invitado previsto | Dirección interna | RAM | vCPU | Disco |
+| Invitado (desplegado) | Dirección interna | RAM | vCPU | Disco |
 |---|---|---:|---:|---:|
 | `fw-citelis` | WAN por NAT, servidores `192.168.10.1`, LAN `192.168.20.1` | 3 GiB | 2 | 15 GiB |
 | `srv-wazuh` | `192.168.10.10` | 8 GiB | 4 | 90 GiB |
@@ -39,9 +39,9 @@ ssh -o ProxyJump=none -o ProxyCommand=none labadmin@10.10.1.2 hostname
 
 **Aprobado el 1 de diciembre de 2026 a las 19:46 CST.** Con WireGuard activo, Windows seleccionó la interfaz `citelis-01` para `10.10.1.2/32`. El puerto 22 respondió por el túnel y el comando SSH devolvió `vm-citelis` con código 0. El registro de SSH confirmó la autenticación de `labadmin` desde la IP del túnel y WireGuard mostró un intercambio reciente. Se repitió el SSH directo desde la laptop con el mismo resultado. El servidor físico actuó como extremo de WireGuard, sin salto SSH.
 
-El despliegue con libvirt debe reproducir y verificar la red privada de gestión, incluida `192.168.57.10/24` en la NIC2 de `pc-admin`. El acceso a los invitados usa `vm-citelis` como primer salto y reserva `127.0.0.1:18443` y `127.0.0.1:19443` en la laptop para OPNsense y Wazuh respectivamente.
+**Red de gestión verificada:** `mgmt-citelis` (`192.168.57.0/24`) está conectada **solo** a la NIC2 de `pc-admin` (`192.168.57.10/24`, con `ip_forward=0`); la prueba de topología (`TOPO`) lo confirma. El acceso a los invitados usa `vm-citelis` como primer salto y luego `pc-admin`; en la laptop se reservan `127.0.0.1:18443` y `127.0.0.1:19443` para OPNsense y Wazuh respectivamente (túneles `ssh -L` encadenados por `pc-admin`). Ver [acceso y operación](../laboratorio/acceso-y-operacion.md).
 
 ## Trabajo pendiente
 
-1. Adaptar el despliegue a libvirt y verificar los cinco invitados, el firewall y Wazuh 4.14.11 con los tres agentes de Citelis. Validar el filtrado y la independencia del SIEM con evidencia.
+1. ✅ **Hecho (1-dic, 21:53):** despliegue con libvirt, cinco invitados, firewall con 10 reglas y Wazuh 4.14.11 con los tres agentes de Citelis. Filtrado: P01–P11 aprobadas. Independencia: V1, V4 (huellas), V5, V6 y V8 aprobadas. Detalle y evidencia: [pruebas y evidencias](../laboratorio/pruebas-y-evidencias.md). **Pendiente del operador:** V2/V3/V7/V9 y la comparación de huellas (V4) con el otro proyecto.
 2. Integrar el servidor empresarial con Aplicaciones y probarlo desde un cliente. Edgar ya documentó MariaDB 11.8.6, Apache y PHP activos, y Dolibarr 24.0.2 extraído en su VM local. Quedan la configuración final de Dolibarr y la prueba funcional en Scaleway. [Estado de Aplicaciones](../apps/servidor.md).

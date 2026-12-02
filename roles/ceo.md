@@ -3,6 +3,18 @@
 **Responsable:** Moy
 **Carpetas:** `documento/` (organigrama) y `red/` (diagrama final)
 
+## Ruta de lectura (en este orden)
+1. [CONTEXTO.md](../CONTEXTO.md): datos comunes.
+2. [laboratorio/README.md](../laboratorio/README.md): qué hay construido y qué falta (5 min).
+3. [laboratorio/arquitectura.md](../laboratorio/arquitectura.md): capas y decisiones, para presentar el proyecto.
+4. [laboratorio/redes-y-firewall.md](../laboratorio/redes-y-firewall.md) §1–2: nombres, redes e IPs para **actualizar el diagrama final** (el actual aún usa `em0/em1/em2` y no muestra la red de gestión).
+5. [laboratorio/pruebas-y-evidencias.md](../laboratorio/pruebas-y-evidencias.md): resultados para integrar al documento.
+6. [bitacora.md](../bitacora.md): últimas filas.
+
+Ruta completa por rol y preguntas de defensa: [INDICE.md](../INDICE.md) y [laboratorio/recursos.md §6](../laboratorio/recursos.md#6-preguntas-probables-de-la-defensa-por-rol).
+
+**Estado del laboratorio (1-dic, noche):** desplegado y probado. Tu pendiente principal es el **diagrama final** con los nombres de Scaleway y la **integración** del documento y del plan de incidentes.
+
 ## Qué te toca
 - [ ] Reunión de arranque: llenar nombres, dominio y fecha de evaluación en `CONTEXTO.md`
 - [ ] Definir quién es la computadora anfitriona del laboratorio

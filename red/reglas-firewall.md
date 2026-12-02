@@ -1,5 +1,7 @@
 # Reglas y alias de `fw-citelis` (OPNsense)
 
+> 🕓 **Nombres de dispositivo históricos.** Las **reglas y alias** de abajo son las mismas **10 reglas** que están vigentes en Scaleway (LAN-1…LAN-7, SRV-1…SRV-3). Lo que cambió: las interfaces ya no son `em0/em1/em2` sino `vtnet0/1/2`, la WAN ya no es la NAT de VirtualBox `10.0.2.15` sino la NAT de libvirt (`192.168.122.0/24`), y el DNS de reenvío ya no es `10.0.2.3` sino `192.168.122.1`. Versión vigente con la matriz de comunicación: [laboratorio/redes-y-firewall.md](../laboratorio/redes-y-firewall.md).
+
 Estado real configurado el 2026-11-30. Sigue el diseño de [guia-infraestructura.md](guia-infraestructura.md), secciones 2.5 a 2.7. Todo lo no permitido queda bloqueado.
 
 ## Interfaces

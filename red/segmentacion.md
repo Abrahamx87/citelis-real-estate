@@ -1,5 +1,7 @@
 # Segmentación de la red: Citelis Real Estate
 
+> 🕓 **Obsoleto en lo esencial.** Esta propuesta usa **tres** segmentos (con `red-clientes` `192.168.30.0/24`). El profesor pidió **dos** (servidores y LAN) y esa es la arquitectura vigente. Se conserva solo como referencia de razonamiento (por qué segmentar, cómo defenderlo). Las reglas y la matriz **vigentes** están en [laboratorio/redes-y-firewall.md](../laboratorio/redes-y-firewall.md).
+
 **Elaboró:** Moy (CEO) · **Implementa:** Abraham (Infraestructura) · **Revisa:** Vane (CISO)
 **Fecha:** 2026-11-30 · **Base:** `CONTEXTO.md` (secciones 5 y 6)
 

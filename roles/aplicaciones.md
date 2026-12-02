@@ -3,6 +3,18 @@
 **Responsable:** Edgar
 **Carpeta:** `apps/`
 
+## Ruta de lectura (en este orden)
+1. [CONTEXTO.md](../CONTEXTO.md): datos comunes.
+2. [laboratorio/redes-y-firewall.md](../laboratorio/redes-y-firewall.md) §4: **qué equipos pueden alcanzar qué puertos de `srv-citelis`** (443 desde toda la LAN, 22 solo desde `pc-admin`).
+3. [laboratorio/despliegue-paso-a-paso.md](../laboratorio/despliegue-paso-a-paso.md) §5: cómo está `srv-citelis` en Scaleway hoy (SSH, agente Wazuh, página HTTPS temporal en 443) y tu lista de pendientes con criterio de cierre.
+4. [laboratorio/wazuh.md](../laboratorio/wazuh.md) §5: cómo se monitorea tu servidor.
+5. Tus documentos: [apps/servidor.md](../apps/servidor.md), [apps/endurecimiento.md](../apps/endurecimiento.md), [apps/servicios-y-puertos.md](../apps/servicios-y-puertos.md).
+6. [laboratorio/acceso-y-operacion.md](../laboratorio/acceso-y-operacion.md) §1: cómo llegar a `srv-citelis` (salto por `pc-admin`).
+
+Ruta completa por rol: [INDICE.md](../INDICE.md).
+
+**Estado del laboratorio (1-dic, noche):** `srv-citelis` existe y está monitoreada, pero **el ERP aún no está en ese servidor** (solo en tu VM local). Después de instalar Dolibarr, repite la prueba P07 desde `pc-ventas` (HTTPS) y P01 desde `pc-admin` (SSH). El portal con Cloudflare WAF va aparte, fuera del servidor.
+
 ## Qué te toca
 - [ ] Decidir con el equipo el ERP/ventas (por ejemplo [Odoo Community](https://www.odoo.com) o [Dolibarr](https://www.dolibarr.org)) y anotarlo en `CONTEXTO.md`
 - [ ] Preparar `srv-citelis` (192.168.10.20) con: ERP/ventas, base de datos, FTP (de preferencia SFTP o FTPS) y SSH

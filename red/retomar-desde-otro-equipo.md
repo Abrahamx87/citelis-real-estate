@@ -1,5 +1,7 @@
 # Retomar el laboratorio desde otro equipo (Infraestructura)
 
+> 🕓 **Histórico: describe el laboratorio de la laptop de Abraham (VirtualBox), que ya se desmontó.** Para retomar el laboratorio **vigente** (Scaleway, KVM/libvirt) empieza por [laboratorio/README.md](../laboratorio/README.md), [laboratorio/acceso-y-operacion.md](../laboratorio/acceso-y-operacion.md) y [INDICE.md](../INDICE.md). La sección 7 (flujo de trabajo con el repositorio) sigue siendo útil.
+
 > **Última actualización:** 2026-12-01, 13:10 · **Responsable:** Abraham (Infraestructura) · **Evaluación:** miércoles 2 de diciembre de 2026.
 > **Sin contraseñas en este archivo.** Todo lo que aquí aparece se verificó el 2026-12-01 en la laptop de Abraham (VirtualBox 7.2.22, Windows 11).
 

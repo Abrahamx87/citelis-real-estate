@@ -1,5 +1,7 @@
 # Guía de Infraestructura — Citelis Real Estate
 
+> 🕓 **Histórico (primer montaje, laptop con VirtualBox, 30 nov–1 dic).** Los **conceptos** (qué segmentos, qué reglas, qué pruebas) siguen vigentes; los **comandos de VirtualBox, los nombres `em0/em1/em2` y la NAT `10.0.2.x` no**. El laboratorio vigente corre en Scaleway con KVM/libvirt: ver [laboratorio/despliegue-paso-a-paso.md](../laboratorio/despliegue-paso-a-paso.md) y [laboratorio/redes-y-firewall.md](../laboratorio/redes-y-firewall.md). Ruta por rol: [INDICE.md](../INDICE.md).
+
 **Responsable:** Abraham (Gerente de Infraestructura)
 **Computadora anfitriona:** la de Abraham (32 GB de RAM)
 

@@ -3,6 +3,19 @@
 **Responsable:** Vane
 **Carpetas:** `documento/` e `incidentes/`
 
+## Ruta de lectura (en este orden)
+1. [CONTEXTO.md](../CONTEXTO.md): datos comunes y filtrado propuesto.
+2. [laboratorio/redes-y-firewall.md](../laboratorio/redes-y-firewall.md): **las 10 reglas reales y la matriz de comunicación** (base para revisar controles).
+3. [laboratorio/wazuh.md](../laboratorio/wazuh.md): qué detecta el SIEM, agentes e independencia.
+4. [laboratorio/acceso-y-operacion.md](../laboratorio/acceso-y-operacion.md): controles de acceso (WireGuard, llaves, sin exposición pública, retirada del acceso temporal).
+5. [laboratorio/problemas-conocidos.md](../laboratorio/problemas-conocidos.md) §5: riesgos aceptados y pendientes de endurecimiento (insumo directo para tu análisis de riesgos).
+6. [laboratorio/pruebas-y-evidencias.md](../laboratorio/pruebas-y-evidencias.md): evidencia citable como «control verificado» y lo que **no** cubre.
+7. [apps/servicios-y-puertos.md](../apps/servicios-y-puertos.md): servicios y puertos del servidor.
+
+Ruta completa por rol: [INDICE.md](../INDICE.md).
+
+**Estado del laboratorio (1-dic, noche):** desplegado y con las 11 pruebas de filtrado aprobadas. Te faltan `documento/activos.md`, `riesgos.md`, `controles.md` y `incidentes/plan-respuesta.md`. Si los riesgos exigen cambiar una regla, díselo a Infraestructura: **no se modifican las 10 reglas sin avisar**.
+
 ## Qué te toca
 - [ ] Lista de activos de Citelis Real Estate (`documento/activos.md`): contratos de arrendamiento, datos de inquilinos y clientes, cobranza y facturación, portal web, servidor ERP, correos y documentos, equipos de usuarios
 - [ ] Análisis de riesgos (`documento/riesgos.md`): para cada activo, amenaza, vulnerabilidad, probabilidad, impacto y nivel de riesgo
