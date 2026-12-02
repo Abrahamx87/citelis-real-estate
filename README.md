@@ -3,6 +3,8 @@
 Repositorio del equipo. Aquí está el plan, quién hace qué y toda la documentación.
 Los datos comunes (roles, red, nombres de equipos, decisiones) están en [CONTEXTO.md](CONTEXTO.md).
 
+**Reconstrucción en Scaleway, 1 de diciembre de 2026.** `vm-citelis` ya arrancó y se verificaron cloud-init, SSH de administración y el aislamiento entre proyectos. VirtualBox anidado superó el límite de arranque de la prueba. El cambio a KVM/libvirt está pendiente de decisión y el SSH directo desde la laptop está pendiente de activar WireGuard. [Estado del host final y siguientes pasos](red/host-final-scaleway.md).
+
 ## Cómo empezar (todos)
 1. Abre un chat nuevo con tu IA de preferencia.
 2. Dile a tu IA que **lea [CONTEXTO.md](CONTEXTO.md) del repositorio y revise qué hay de nuevo** (no hace falta descargarlo ni pegarlo; si tu IA no puede abrir el repo, pega su contenido).
@@ -33,7 +35,7 @@ CISO + Aplicaciones + Infraestructura ──▶ CEO (integra y entrega)
 - [ ] Laboratorio funcional para la fecha de evaluación
 
 ## Orden del laboratorio
-1. Computadora anfitriona lista y VirtualBox instalado
+1. Host Scaleway y `vm-citelis` listos, acceso por WireGuard y prueba de virtualización anidada aprobada
 2. Redes virtuales y firewall (fw-citelis)
 3. Servidor Wazuh
 4. Servidor de la empresa
