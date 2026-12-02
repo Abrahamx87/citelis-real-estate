@@ -24,7 +24,9 @@ El servidor físico usa KVM/libvirt y aloja dos VMs de proyecto hermanas. Citeli
 | VMs de proyecto | Ambas arrancaron. Cloud-init y SSH desde la red de administración se confirmaron alrededor de las 19:06. |
 | Aislamiento | La prueba bloqueó el tráfico entre las VMs de proyecto en ambos sentidos. |
 | VirtualBox 7.2.22 anidado en Citelis | Alpine x86-64 llegó a `login:` en **88.96 s**, con VT-x y paginación anidada activos. Superó el límite de **menos de 45 s**. |
-| KVM anidado, referencia en la otra VM de proyecto | La misma ISO de Alpine arrancó desde CD en **16.1 s**. KVM/libvirt está recomendado para Citelis. El cambio y la repetición de la prueba en `vm-citelis` quedan pendientes. |
+| KVM/libvirt anidado en Citelis | **Aprobado.** Alpine arrancó desde CD en **16.549**, **16.667** y **15.762 s**. Mediana de **16.549 s**, frente a los **88.960 s** registrados previamente con VirtualBox. |
+
+Claude ejecutó la serie final con QEMU 8.2.2 y libvirt 10.0.0. Las tres corridas registraron `uname -m = x86_64`, dominio `type=kvm` y CPU `host-passthrough`. Se comprobó `/dev/kvm` en `vm-citelis`. La imagen fue `alpine-virt-3.24.4-x86_64.iso` con SHA-256 `157d353f8e54252cad2d9812a0d56bb7fa2231fc154a110e1d180d7480ef8b4f`. La medición de VirtualBox se tomó durante la resincronización del RAID. La serie final con KVM se hizo después de que terminó.
 
 ## Acceso del equipo
 
@@ -37,10 +39,9 @@ ssh -o ProxyJump=none -o ProxyCommand=none labadmin@10.10.1.2 hostname
 
 **Aprobado el 1 de diciembre de 2026 a las 19:46 CST.** Con WireGuard activo, Windows seleccionó la interfaz `citelis-01` para `10.10.1.2/32`. El puerto 22 respondió por el túnel y el comando SSH devolvió `vm-citelis` con código 0. El registro de SSH confirmó la autenticación de `labadmin` desde la IP del túnel y WireGuard mostró un intercambio reciente. Se repitió el SSH directo desde la laptop con el mismo resultado. El servidor físico actuó como extremo de WireGuard, sin salto SSH.
 
-El script 30 del paquete de VirtualBox configura `192.168.57.10/24` en la NIC2 de `pc-admin` durante el primer arranque. Su aplicación queda pendiente de prueba funcional y de la elección del hipervisor. La guía usa `vm-citelis` como primer salto hacia los invitados y reserva `127.0.0.1:18443` y `127.0.0.1:19443` en la laptop para OPNsense y Wazuh respectivamente.
+El despliegue con libvirt debe reproducir y verificar la red privada de gestión, incluida `192.168.57.10/24` en la NIC2 de `pc-admin`. El acceso a los invitados usa `vm-citelis` como primer salto y reserva `127.0.0.1:18443` y `127.0.0.1:19443` en la laptop para OPNsense y Wazuh respectivamente.
 
 ## Trabajo pendiente
 
-1. Resolver el hipervisor y aprobar la prueba de arranque anidado en `vm-citelis`.
-2. Construir y verificar los cinco invitados, el firewall y Wazuh 4.14.11 con los tres agentes de Citelis. Validar el filtrado y la independencia del SIEM con evidencia.
-3. Integrar el servidor empresarial con Aplicaciones y probarlo desde un cliente. Edgar ya documentó MariaDB 11.8.6, Apache y PHP activos, y Dolibarr 24.0.2 extraído en su VM local. Quedan la configuración final de Dolibarr y la prueba funcional en Scaleway. [Estado de Aplicaciones](../apps/servidor.md).
+1. Adaptar el despliegue a libvirt y verificar los cinco invitados, el firewall y Wazuh 4.14.11 con los tres agentes de Citelis. Validar el filtrado y la independencia del SIEM con evidencia.
+2. Integrar el servidor empresarial con Aplicaciones y probarlo desde un cliente. Edgar ya documentó MariaDB 11.8.6, Apache y PHP activos, y Dolibarr 24.0.2 extraído en su VM local. Quedan la configuración final de Dolibarr y la prueba funcional en Scaleway. [Estado de Aplicaciones](../apps/servidor.md).

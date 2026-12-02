@@ -32,7 +32,7 @@
 
 ## 4. Decisiones tomadas
 
-La reconstrucción remota usa un servidor Scaleway Elastic Metal con una VM de proyecto dedicada, `vm-citelis`. Los segmentos internos vigentes son servidores y LAN. Consulta el [estado del host final](red/host-final-scaleway.md) para la cuenta SSH, el estado de WireGuard y la decisión pendiente sobre el hipervisor de los cinco invitados.
+La reconstrucción remota usa un servidor Scaleway Elastic Metal con una VM de proyecto dedicada, `vm-citelis`, donde KVM/libvirt anidado superó la prueba con Alpine. Los segmentos internos vigentes son servidores y LAN. Consulta el [estado del host final](red/host-final-scaleway.md) para el acceso SSH por WireGuard y el despliegue pendiente de los cinco invitados.
 - **No usamos router casero.** La red interna se virtualiza con VirtualBox y un firewall virtual (OPNsense) que separa los segmentos.
 - **Nube:** Cloudflare para el WAF (plan gratuito: ruleset administrado gratuito, reglas personalizadas y una regla de rate limiting). Necesita un dominio propio. Dominio: **[definir]**
 - **El laboratorio completo corre en UNA computadora anfitriona** (mínimo 16 GB de RAM, ideal 32 GB). Anfitrión: **Abraham (32 GB de RAM)**. Los demás prueban sus configuraciones en máquinas virtuales propias y luego las replican en el anfitrión.

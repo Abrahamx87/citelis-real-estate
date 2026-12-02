@@ -3,7 +3,7 @@
 Repositorio del equipo. Aquí está el plan, quién hace qué y toda la documentación.
 Los datos comunes (roles, red, nombres de equipos, decisiones) están en [CONTEXTO.md](CONTEXTO.md).
 
-**Reconstrucción en Scaleway, 1 de diciembre de 2026.** `vm-citelis` ya arrancó y se verificaron cloud-init, el aislamiento entre proyectos y el acceso SSH directo desde la laptop por WireGuard como `labadmin`. VirtualBox anidado superó el límite de arranque de la prueba. El cambio a KVM/libvirt está pendiente de decisión. [Estado del host final y siguientes pasos](red/host-final-scaleway.md).
+**Reconstrucción en Scaleway, 1 de diciembre de 2026.** En `vm-citelis` se verificaron cloud-init, el aislamiento entre proyectos y el SSH directo desde la laptop por WireGuard como `labadmin`. KVM/libvirt anidado ya está activo y Alpine arrancó en **16.549 s de mediana**, dentro del límite de 45 s. Queda desplegar los cinco invitados. [Estado del host final y siguientes pasos](red/host-final-scaleway.md).
 
 ## Cómo empezar (todos)
 1. Abre un chat nuevo con tu IA de preferencia.
