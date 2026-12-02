@@ -3,7 +3,7 @@
 Repositorio del equipo. Aquí está el plan, quién hace qué y toda la documentación.
 Los datos comunes (roles, red, nombres de equipos, decisiones) están en [CONTEXTO.md](CONTEXTO.md).
 
-**Reconstrucción en Scaleway, 1 de diciembre de 2026.** `vm-citelis` ya arrancó y se verificaron cloud-init, SSH de administración y el aislamiento entre proyectos. VirtualBox anidado superó el límite de arranque de la prueba. El cambio a KVM/libvirt está pendiente de decisión y el SSH directo desde la laptop está pendiente de activar WireGuard. [Estado del host final y siguientes pasos](red/host-final-scaleway.md).
+**Reconstrucción en Scaleway, 1 de diciembre de 2026.** `vm-citelis` ya arrancó y se verificaron cloud-init, el aislamiento entre proyectos y el acceso SSH directo desde la laptop por WireGuard como `labadmin`. VirtualBox anidado superó el límite de arranque de la prueba. El cambio a KVM/libvirt está pendiente de decisión. [Estado del host final y siguientes pasos](red/host-final-scaleway.md).
 
 ## Cómo empezar (todos)
 1. Abre un chat nuevo con tu IA de preferencia.

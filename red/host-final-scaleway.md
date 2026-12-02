@@ -35,13 +35,12 @@ Find-NetRoute -RemoteIPAddress 10.10.1.2
 ssh -o ProxyJump=none -o ProxyCommand=none labadmin@10.10.1.2 hostname
 ```
 
-La interfaz seleccionada debe ser el túnel y SSH debe devolver `vm-citelis`. La primera prueba desde la laptop expiró con la ruta por Ethernet. La instalación del cliente comenzó y quedan pendientes la activación del perfil y la verificación directa.
+**Aprobado el 1 de diciembre de 2026 a las 19:46 CST.** Con WireGuard activo, Windows seleccionó la interfaz `citelis-01` para `10.10.1.2/32`. El puerto 22 respondió por el túnel y el comando SSH devolvió `vm-citelis` con código 0. El registro de SSH confirmó la autenticación de `labadmin` desde la IP del túnel y WireGuard mostró un intercambio reciente. Se repitió el SSH directo desde la laptop con el mismo resultado. El servidor físico actuó como extremo de WireGuard, sin salto SSH.
 
 El script 30 del paquete de VirtualBox configura `192.168.57.10/24` en la NIC2 de `pc-admin` durante el primer arranque. Su aplicación queda pendiente de prueba funcional y de la elección del hipervisor. La guía usa `vm-citelis` como primer salto hacia los invitados y reserva `127.0.0.1:18443` y `127.0.0.1:19443` en la laptop para OPNsense y Wazuh respectivamente.
 
 ## Trabajo pendiente
 
-1. Confirmar WireGuard y SSH directo desde la laptop.
-2. Resolver el hipervisor y aprobar la prueba de arranque anidado en `vm-citelis`.
-3. Construir y verificar los cinco invitados, el firewall y Wazuh 4.14.11 con los tres agentes de Citelis. Validar el filtrado y la independencia del SIEM con evidencia.
-4. Integrar el servidor empresarial con Aplicaciones y probarlo desde un cliente. Edgar ya documentó MariaDB 11.8.6, Apache y PHP activos, y Dolibarr 24.0.2 extraído en su VM local. Quedan la configuración final de Dolibarr y la prueba funcional en Scaleway. [Estado de Aplicaciones](../apps/servidor.md).
+1. Resolver el hipervisor y aprobar la prueba de arranque anidado en `vm-citelis`.
+2. Construir y verificar los cinco invitados, el firewall y Wazuh 4.14.11 con los tres agentes de Citelis. Validar el filtrado y la independencia del SIEM con evidencia.
+3. Integrar el servidor empresarial con Aplicaciones y probarlo desde un cliente. Edgar ya documentó MariaDB 11.8.6, Apache y PHP activos, y Dolibarr 24.0.2 extraído en su VM local. Quedan la configuración final de Dolibarr y la prueba funcional en Scaleway. [Estado de Aplicaciones](../apps/servidor.md).
