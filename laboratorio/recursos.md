@@ -16,7 +16,7 @@
 | Clientes | **Ubuntu 24.04** + `ubuntu-desktop-minimal` | `pc-admin`, `pc-ventas` |
 | SIEM/XDR | **Wazuh 4.14.11** (manager, indexer, dashboard y agentes) | `srv-wazuh` y agentes |
 | VPN | WireGuard (cliente para Windows 1.1.1) | Laptop de cada integrante |
-| ERP (en preparación) | Dolibarr 24.0.2 con MariaDB 11.8.6, Apache y PHP 8.5.4 | `srv-citelis` (Aplicaciones) |
+| ERP (desplegado el 2-dic) | Dolibarr 24.0.2 con MariaDB 11.8.6, Apache y PHP 8.5.4 | `srv-citelis` ([apps/erp-desplegado.md](../apps/erp-desplegado.md)) |
 | Prueba de virtualización | Alpine Linux virt 3.24.4 x86_64 | Compuerta KVM |
 
 ## 2. Imágenes y verificación
@@ -81,7 +81,7 @@ Se fijan **compilaciones con fecha** (no «latest») para que el despliegue sea 
 | **KVM / QEMU / libvirt** | Módulo del núcleo que acelera VMs / emulador de dispositivos / capa de administración (`virsh`) |
 | **virtio** | Dispositivos virtuales pensados para VMs (disco y red rápidos) |
 | **qcow2** | Formato de disco virtual con aprovisionamiento ligero |
-| **NUMA** | Memoria dividida por procesador; se fija cada proyecto a un nodo para no competir |
+| **NUMA** | Memoria dividida por procesador; vm-citelis tiene afinidad con un nodo |
 | **cloud-init / semilla NoCloud** | Mecanismo que configura una imagen cloud en su primer arranque con una pequeña ISO («semilla») que trae usuario, llave y red |
 | **netplan** | Configurador de red de Ubuntu (archivos YAML en `/etc/netplan`) |
 | **OPNsense** | Firewall/router de código abierto basado en FreeBSD |
@@ -118,7 +118,7 @@ Cada respuesta está en el documento indicado; léelo y explícalo con tus palab
 ### Infraestructura
 - ¿Por qué KVM y no VirtualBox? → [arquitectura §3](arquitectura.md#3-por-qué-kvm-anidado-y-no-virtualbox)
 - ¿Por qué solo dos segmentos y cómo se filtra entre ellos? → [redes §3–4](redes-y-firewall.md)
-- ¿Cómo garantizas que el Wazuh de Citelis es independiente? → [wazuh §3 y §6](wazuh.md#3-independencia-entre-proyectos)
+- ¿Cómo garantizas que el Wazuh de Citelis es independiente? → [wazuh §3 y §6](wazuh.md#3-identidad-y-aislamiento-de-wazuh)
 - ¿Cómo sabes que el acceso de instalación ya no existe? → [acceso §2](acceso-y-operacion.md#2-fases-aprovisionamiento-y-operación)
 - ¿Qué falló y cómo lo resolviste? → [problemas conocidos](problemas-conocidos.md)
 

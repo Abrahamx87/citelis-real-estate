@@ -1,0 +1,8 @@
+PRUEBA ALPINE POR CD - vm-citelis con KVM/libvirt anidado
+ISO: alpine-virt-3.24.4-x86_64.iso  SHA-256: 157d353f8e54252cad2d9812a0d56bb7fa2231fc154a110e1d180d7480ef8b4f
+Corridas (s hasta login): 16.549, 16.667, 15.762
+min=15.762  mediana=16.549  max=16.667  (limite estricto < 45 s)
+comparacion con VirtualBox en esta misma vm-citelis: 88.960 s -> KVM es 5.4x mas rapido (mediana)
+uname -m == x86_64 en todas: True
+<domain type='kvm'> en todas: True ; cpu host-passthrough: True
+VEREDICTO: APROBADA

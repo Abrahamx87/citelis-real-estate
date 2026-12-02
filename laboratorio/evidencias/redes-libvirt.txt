@@ -1,0 +1,81 @@
+== virsh net-list --all ==
+ Name             State    Autostart   Persistent
+---------------------------------------------------
+ default          active   yes         yes
+ mgmt-citelis     active   yes         yes
+ prov-citelis     active   yes         yes
+ red-lan          active   yes         yes
+ red-servidores   active   yes         yes
+
+
+== net-dumpxml red-servidores ==
+<network>
+  <name>red-servidores</name>
+  <uuid>5bf35913-dc06-424b-99f7-d2c72e4bf246</uuid>
+  <bridge name='virbr-cit-srv' stp='on' delay='0'/>
+  <mac address='52:54:00:85:34:da'/>
+</network>
+
+
+== net-dumpxml red-lan ==
+<network>
+  <name>red-lan</name>
+  <uuid>efe772cd-7535-49ff-9dff-5098a75487ff</uuid>
+  <bridge name='virbr-cit-lan' stp='on' delay='0'/>
+  <mac address='52:54:00:e8:ec:c3'/>
+</network>
+
+
+== net-dumpxml mgmt-citelis ==
+<network>
+  <name>mgmt-citelis</name>
+  <uuid>07bdcb1c-ae17-4481-ba11-c4ad4b852755</uuid>
+  <bridge name='virbr-cit-mgmt' stp='on' delay='0'/>
+  <mac address='52:54:00:d2:3a:cb'/>
+  <ip address='192.168.57.1' netmask='255.255.255.0'>
+    <dhcp>
+      <range start='192.168.57.10' end='192.168.57.10'/>
+      <host mac='52:54:00:c1:57:10' name='pc-admin-mgmt' ip='192.168.57.10'/>
+    </dhcp>
+  </ip>
+</network>
+
+
+== net-dumpxml prov-citelis ==
+<network>
+  <name>prov-citelis</name>
+  <uuid>32f9ca25-2989-40ad-bfd1-4087efa5d488</uuid>
+  <bridge name='virbr-cit-prov' stp='on' delay='0'/>
+  <mac address='52:54:00:a4:ad:1c'/>
+  <ip address='192.168.58.1' netmask='255.255.255.0'>
+    <dhcp>
+      <range start='192.168.58.50' end='192.168.58.99'/>
+      <host mac='52:54:00:c1:58:02' name='fw-prov' ip='192.168.58.2'/>
+      <host mac='52:54:00:c1:58:10' name='srv-wazuh-prov' ip='192.168.58.10'/>
+      <host mac='52:54:00:c1:58:20' name='srv-citelis-prov' ip='192.168.58.20'/>
+      <host mac='52:54:00:c1:58:30' name='pc-admin-prov' ip='192.168.58.30'/>
+      <host mac='52:54:00:c1:58:31' name='pc-ventas-prov' ip='192.168.58.31'/>
+    </dhcp>
+  </ip>
+</network>
+
+
+== bridges de laboratorio en L1 ==
+virbr0           DOWN           192.168.122.1/24 
+virbr-cit-srv    DOWN           
+virbr-cit-lan    DOWN           
+virbr-cit-mgmt   DOWN           192.168.57.1/24 
+virbr-cit-prov   DOWN           192.168.58.1/24 
+
+== ip_forward (L1) ==
+net.ipv4.ip_forward = 1
+
+== autostart ==
+ Name             State    Autostart   Persistent
+---------------------------------------------------
+ default          active   yes         yes
+ mgmt-citelis     active   yes         yes
+ prov-citelis     active   yes         yes
+ red-lan          active   yes         yes
+ red-servidores   active   yes         yes
+

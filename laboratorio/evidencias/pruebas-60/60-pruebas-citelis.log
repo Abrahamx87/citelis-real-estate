@@ -1,0 +1,38 @@
+[2026-12-01T21:52:07-06:00] [60-pruebas-citelis] === 0/4 Topología real y PRECONDICIÓN: sin acceso de aprovisionamiento (B1) ===
+PRE-NIC-fw-citelis | OK     | 2026-12-02T03:52:08+00:00 | fw-citelis sin interfaz en prov-citelis
+PRE-SEMILLA-fw-citelis | OK     | 2026-12-02T03:52:08+00:00 | fw-citelis sin semilla cloud-init
+PRE-NIC-srv-wazuh | OK     | 2026-12-02T03:52:08+00:00 | srv-wazuh sin interfaz en prov-citelis
+PRE-SEMILLA-srv-wazuh | OK     | 2026-12-02T03:52:08+00:00 | srv-wazuh sin semilla cloud-init
+PRE-NIC-srv-citelis | OK     | 2026-12-02T03:52:08+00:00 | srv-citelis sin interfaz en prov-citelis
+PRE-SEMILLA-srv-citelis | OK     | 2026-12-02T03:52:08+00:00 | srv-citelis sin semilla cloud-init
+PRE-NIC-pc-admin | OK     | 2026-12-02T03:52:08+00:00 | pc-admin sin interfaz en prov-citelis
+PRE-SEMILLA-pc-admin | OK     | 2026-12-02T03:52:08+00:00 | pc-admin sin semilla cloud-init
+PRE-NIC-pc-ventas | OK     | 2026-12-02T03:52:08+00:00 | pc-ventas sin interfaz en prov-citelis
+PRE-SEMILLA-pc-ventas | OK     | 2026-12-02T03:52:08+00:00 | pc-ventas sin semilla cloud-init
+PRE-RED-PROV | OK     | 2026-12-02T03:52:08+00:00 | la red prov-citelis está inactiva o no existe
+PRE-IP-fw-citelis | OK     | 2026-12-02T03:52:10+00:00 | 192.168.58.2:22 (prov) no alcanzable desde L1
+PRE-IP-srv-wazuh | OK     | 2026-12-02T03:52:12+00:00 | 192.168.58.10:22 (prov) no alcanzable desde L1
+PRE-IP-srv-citelis | OK     | 2026-12-02T03:52:14+00:00 | 192.168.58.20:22 (prov) no alcanzable desde L1
+PRE-IP-pc-admin | OK     | 2026-12-02T03:52:16+00:00 | 192.168.58.30:22 (prov) no alcanzable desde L1
+PRE-IP-pc-ventas | OK     | 2026-12-02T03:52:18+00:00 | 192.168.58.31:22 (prov) no alcanzable desde L1
+TOPO       | OK     | 2026-12-02T03:52:18+00:00 | mgmt-citelis conectada únicamente a pc-admin
+[2026-12-01T21:52:18-06:00] [60-pruebas-citelis] === 1/4 Las 11 pruebas de filtrado (acceso solo vía mgmt-citelis -> pc-admin) ===
+P01        | OK     | 2026-12-02T03:52:20+00:00 | pc-admin -> 192.168.10.20:22 (LAN-1): conectó
+P02        | OK     | 2026-12-02T03:52:28+00:00 | pc-ventas -> 192.168.10.20:22: bloqueado (rc=1)
+P03        | OK     | 2026-12-02T03:52:29+00:00 | pc-admin -> https://192.168.10.10 (LAN-2): conectó
+P04        | OK     | 2026-12-02T03:52:35+00:00 | pc-ventas -> 192.168.10.10:443: bloqueado (rc=1)
+P05        | OK     | 2026-12-02T03:52:36+00:00 | pc-ventas -> 192.168.10.10:1514 (LAN-4): conectó
+P06        | OK     | 2026-12-02T03:52:43+00:00 | pc-ventas -> 192.168.10.10:55000: bloqueado (rc=1)
+P07        | OK     | 2026-12-02T03:52:44+00:00 | pc-ventas -> https://192.168.10.20 (LAN-3): conectó
+P08        | OK     | 2026-12-02T03:52:51+00:00 | srv-citelis -> ping 192.168.20.10 (SRV-1): bloqueado (rc=1)
+P09        | OK     | 2026-12-02T03:52:56+00:00 | srv-citelis -> apt-get update (SRV-2/3): conectó
+P10        | OK     | 2026-12-02T03:52:58+00:00 | pc-ventas -> HTTPS a Internet (LAN-6/7): conectó
+P11/V1     | OK     | 2026-12-02T03:53:02+00:00 | 000 + 3 agentes Citelis Active; 4 entradas; 0 entradas ajenas
+[2026-12-01T21:53:02-06:00] [60-pruebas-citelis] === 2/4 Independencia: V4, V5, V6 y V8 (contrato §5) ===
+V4         | OK     | 2026-12-02T03:53:04+00:00 | huellas de client.keys y root-ca.pem registradas
+V5         | OK     | 2026-12-02T03:53:08+00:00 | alerta de la regla 100101 con INDEPENDENCIA-CIT-a242fc0e70e7 en srv-wazuh
+V6         | OK     | 2026-12-02T03:53:42+00:00 | indexer cluster_name=wazuh-citelis-idx; solo agentes de Citelis indexados
+V8         | OK     | 2026-12-02T03:53:51+00:00 | authd rechazó la contraseña inválida (Invalid password en ossec.log)
+[2026-12-01T21:53:51-06:00] [60-pruebas-citelis] === 3/4 Manifiesto ===
+[2026-12-01T21:53:51-06:00] [60-pruebas-citelis] === 4/4 Resultado ===
+[2026-12-01T21:53:51-06:00] [60-pruebas-citelis] ÉXITO — precondición de acceso, 11 pruebas de filtrado y V1/V4/V5/V6/V8 aprobadas.

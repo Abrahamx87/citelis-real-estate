@@ -4,7 +4,7 @@ Estado del 1 de diciembre de 2026, hora de Morelia (actualizado por la noche). L
 
 ## Topología
 
-El servidor físico usa KVM/libvirt y aloja dos VMs de proyecto hermanas. Citelis dispone de `vm-citelis` (`10.10.1.2/30`, 48 GiB asignados, 10 vCPU y disco de 300 GiB). INJUVE tiene su propia VM y redes. El portal público de Citelis se aloja fuera del servidor.
+El servidor físico usa KVM/libvirt. La VM de Citelis tiene 48 GiB de RAM, 10 vCPU, un disco de 300 GiB y la dirección interna 10.10.1.2/30. El portal público de Citelis tiene alojamiento externo.
 
 | Invitado (desplegado) | Dirección interna | RAM | vCPU | Disco |
 |---|---|---:|---:|---:|
@@ -43,5 +43,5 @@ ssh -o ProxyJump=none -o ProxyCommand=none labadmin@10.10.1.2 hostname
 
 ## Trabajo pendiente
 
-1. ✅ **Hecho (1-dic, 21:53):** despliegue con libvirt, cinco invitados, firewall con 10 reglas y Wazuh 4.14.11 con los tres agentes de Citelis. Filtrado: P01–P11 aprobadas. Independencia: V1, V4 (huellas), V5, V6 y V8 aprobadas. Detalle y evidencia: [pruebas y evidencias](../laboratorio/pruebas-y-evidencias.md). **Pendiente del operador:** V2/V3/V7/V9 y la comparación de huellas (V4) con el otro proyecto.
+1. ✅ **Hecho (1-dic, 21:53):** despliegue con libvirt, cinco invitados, firewall con 10 reglas y Wazuh 4.14.11 con los tres agentes de Citelis. Filtrado: P01–P11 aprobadas. Independencia: V1, V4 (huellas), V5, V6 y V8 aprobadas. Detalle y evidencia: [pruebas y evidencias](../laboratorio/pruebas-y-evidencias.md). **Seguimiento del 2-dic:** a las 00:05 se verificaron el filtrado de puertos de Wazuh (V3), la separación de identidades (V4) y el alcance del marcador (V5). A las 00:10 se verificaron la exposición pública (V7) y el filtrado del reenvío (V9).
 2. Integrar el servidor empresarial con Aplicaciones y probarlo desde un cliente. Edgar ya documentó MariaDB 11.8.6, Apache y PHP activos, y Dolibarr 24.0.2 extraído en su VM local. Quedan la configuración final de Dolibarr y la prueba funcional en Scaleway. [Estado de Aplicaciones](../apps/servidor.md).

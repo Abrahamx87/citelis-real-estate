@@ -1,0 +1,16 @@
+== virtualbox (debe estar vacio) ==
+== modulos ==
+kvm_intel
+kvm
+== /dev/kvm ==
+crw-rw---- 1 root kvm 10, 232 Dec  1 19:51 /dev/kvm
+== lista negra (debe no existir) ==
+ls: cannot access '/etc/modprobe.d/blacklist-kvm-for-vbox.conf': No such file or directory
+== versiones ==
+QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)
+libvirtd (libvirt) 10.0.0
+10.0.0
+6.8.0-147-generic
+== vmx visible en L1 ==
+20
+== apt: repos de virtualbox (debe estar vacio) ==

@@ -13,7 +13,7 @@
 
 Ruta completa por rol: [INDICE.md](../INDICE.md).
 
-**Estado del laboratorio (1-dic, noche):** `srv-citelis` existe y está monitoreada, pero **el ERP aún no está en ese servidor** (solo en tu VM local). Después de instalar Dolibarr, repite la prueba P07 desde `pc-ventas` (HTTPS) y P01 desde `pc-admin` (SSH). El portal con Cloudflare WAF va aparte, fuera del servidor.
+**Estado del laboratorio (2-dic):** Dolibarr 24.0.2 ya está desplegado en `srv-citelis` siguiendo tu `servidor.md` (MariaDB local, HTTPS, instalador bloqueado, SFTP enjaulado con llave, Fail2ban, `ufw` y respaldo diario con restauración probada). Detalle y pruebas en [apps/erp-desplegado.md](../apps/erp-desplegado.md). **No lo reinstales**: borrarías la BD y los datos de prueba. Falta el portal con Cloudflare WAF, que va aparte, fuera del servidor.
 
 ## Qué te toca
 - [ ] Decidir con el equipo el ERP/ventas (por ejemplo [Odoo Community](https://www.odoo.com) o [Dolibarr](https://www.dolibarr.org)) y anotarlo en `CONTEXTO.md`

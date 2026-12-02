@@ -34,9 +34,9 @@ CISO + Aplicaciones + Infraestructura ──▶ CEO (integra y entrega)
 
 ## Entregables
 - [ ] Diagrama de red alineado a Citelis Real Estate
-- [ ] Documento: organigrama, identificación de activos, análisis de riesgos y selección de controles
-- [ ] Plan de respuesta a incidentes (etapas vistas en clase)
-- [ ] Laboratorio funcional para la fecha de evaluación
+- [x] Documento: organigrama, identificación de activos, análisis de riesgos y selección de controles (`documento/`)
+- [x] Plan de respuesta a incidentes (`incidentes/plan-respuesta.md`)
+- [x] Laboratorio funcional para la fecha de evaluación (`laboratorio/`, `apps/erp-desplegado.md`); falta el portal con WAF
 
 ## Orden del laboratorio
 1. Host Scaleway y `vm-citelis` listos, acceso por WireGuard y prueba de virtualización anidada aprobada

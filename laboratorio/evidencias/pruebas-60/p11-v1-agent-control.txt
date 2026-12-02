@@ -1,0 +1,10 @@
+
+Wazuh agent_control. List of available agents:
+   ID: 000, Name: srv-wazuh (server), IP: 127.0.0.1, Active/Local
+   ID: 001, Name: srv-citelis, IP: any, Active
+   ID: 002, Name: pc-ventas, IP: any, Active
+   ID: 003, Name: pc-admin, IP: any, Active
+
+List of agentless devices:
+
+RC=0

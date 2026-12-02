@@ -64,7 +64,7 @@ Cada ruta indica **qué leer, en qué orden y para qué**. El tiempo es de lectu
 | 2 | [laboratorio/README.md](laboratorio/README.md) | Mapa de todo el laboratorio | 5 min | ✅ |
 | 3 | [laboratorio/arquitectura.md](laboratorio/arquitectura.md) | L0/L1/L2, recursos, decisiones y su motivo | 15 min | ✅ |
 | 4 | [laboratorio/redes-y-firewall.md](laboratorio/redes-y-firewall.md) | Redes libvirt, MACs, alias y las 10 reglas | 20 min | ✅ |
-| 5 | [laboratorio/wazuh.md](laboratorio/wazuh.md) | Instalación, independencia entre proyectos y agentes | 15 min | ✅ |
+| 5 | [laboratorio/wazuh.md](laboratorio/wazuh.md) | Instalación, aislamiento y agentes | 15 min | ✅ |
 | 6 | [laboratorio/acceso-y-operacion.md](laboratorio/acceso-y-operacion.md) | Cómo entrar, encender/apagar y qué NO tocar | 15 min | ✅ |
 | 7 | [laboratorio/despliegue-paso-a-paso.md](laboratorio/despliegue-paso-a-paso.md) | Orden de ejecución de los scripts y criterio de salida de cada uno | 20 min | ✅ |
 | 8 | [laboratorio/pruebas-y-evidencias.md](laboratorio/pruebas-y-evidencias.md) | Las pruebas y cómo repetirlas | 10 min | ✅ |

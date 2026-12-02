@@ -1,0 +1,10 @@
+== paquetes virtualbox ==
+virtualbox-7.2 7.2.22-175245~Ubuntu~noble
+== modulos kvm/vbox cargados ==
+vboxnetadp
+vboxnetflt
+vboxdrv
+== lista negra ==
+-rw-r--r-- 1 root root 195 Dec  1 19:10 /etc/modprobe.d/blacklist-kvm-for-vbox.conf
+== /dev/kvm ==
+ls: cannot access '/dev/kvm': No such file or directory

@@ -1,0 +1,4 @@
+<!doctype html><title>Citelis Infra Ready</title>
+<h1>CITELIS-INFRA-READY</h1>
+<p>Infraestructura lista en KVM/libvirt. Pendiente Dolibarr 24.0.2 por Aplicaciones (Edgar).</p>
+RC=0

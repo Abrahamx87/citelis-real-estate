@@ -14,7 +14,7 @@
 
 Ruta completa por rol: [INDICE.md](../INDICE.md).
 
-**Estado del laboratorio (1-dic, noche):** desplegado y con las 11 pruebas de filtrado aprobadas. Te faltan `documento/activos.md`, `riesgos.md`, `controles.md` y `incidentes/plan-respuesta.md`. Si los riesgos exigen cambiar una regla, díselo a Infraestructura: **no se modifican las 10 reglas sin avisar**.
+**Estado (2-dic):** laboratorio desplegado con las 11 pruebas de filtrado aprobadas y el ERP instalado. Tus entregables ya están en `main`: activos y riesgos en `documento/analisis-riesgos-inventario.xlsx`, [controles.md](../documento/controles.md) (estados actualizados el 2-dic con la evidencia del laboratorio), `documento/soa.xlsx` e [incidentes/plan-respuesta.md](../incidentes/plan-respuesta.md). Si los riesgos exigen cambiar una regla, díselo a Infraestructura: **no se modifican las 10 reglas sin avisar**.
 
 ## Qué te toca
 - [ ] Lista de activos de Citelis Real Estate (`documento/activos.md`): contratos de arrendamiento, datos de inquilinos y clientes, cobranza y facturación, portal web, servidor ERP, correos y documentos, equipos de usuarios

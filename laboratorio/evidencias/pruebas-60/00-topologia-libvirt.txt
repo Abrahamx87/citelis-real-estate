@@ -1,0 +1,73 @@
+ Id   Name          State
+-----------------------------
+ 1    fw-citelis    running
+ 2    srv-wazuh     running
+ 3    srv-citelis   running
+ 4    pc-ventas     running
+ 5    pc-admin      running
+
+ Name             State      Autostart   Persistent
+-----------------------------------------------------
+ default          active     yes         yes
+ mgmt-citelis     active     yes         yes
+ prov-citelis     inactive   no          yes
+ red-lan          active     yes         yes
+ red-servidores   active     yes         yes
+
+--- fw-citelis: interfaces ---
+ Interface   Type      Source           Model    MAC
+--------------------------------------------------------------------
+ vnet0       network   default          virtio   52:54:00:c1:00:01
+ vnet1       network   red-servidores   virtio   52:54:00:c1:10:01
+ vnet2       network   red-lan          virtio   52:54:00:c1:20:01
+
+--- fw-citelis: discos ---
+ Type   Device   Target   Source
+----------------------------------------------------------------------------
+ file   disk     vda      /var/lib/libvirt/images/citelis/fw-citelis.qcow2
+
+--- srv-wazuh: interfaces ---
+ Interface   Type      Source           Model    MAC
+--------------------------------------------------------------------
+ vnet4       network   red-servidores   virtio   52:54:00:c1:10:10
+
+--- srv-wazuh: discos ---
+ Type   Device   Target   Source
+---------------------------------------------------------------------------
+ file   disk     vda      /var/lib/libvirt/images/citelis/srv-wazuh.qcow2
+ file   cdrom    sda      -
+
+--- srv-citelis: interfaces ---
+ Interface   Type      Source           Model    MAC
+--------------------------------------------------------------------
+ vnet6       network   red-servidores   virtio   52:54:00:c1:10:20
+
+--- srv-citelis: discos ---
+ Type   Device   Target   Source
+-----------------------------------------------------------------------------
+ file   disk     vda      /var/lib/libvirt/images/citelis/srv-citelis.qcow2
+ file   cdrom    sda      -
+
+--- pc-admin: interfaces ---
+ Interface   Type      Source         Model    MAC
+------------------------------------------------------------------
+ vnet10      network   red-lan        virtio   52:54:00:c1:20:10
+ vnet11      network   mgmt-citelis   virtio   52:54:00:c1:57:10
+
+--- pc-admin: discos ---
+ Type   Device   Target   Source
+--------------------------------------------------------------------------
+ file   disk     vda      /var/lib/libvirt/images/citelis/pc-admin.qcow2
+ file   cdrom    sda      -
+
+--- pc-ventas: interfaces ---
+ Interface   Type      Source    Model    MAC
+-------------------------------------------------------------
+ vnet8       network   red-lan   virtio   52:54:00:c1:20:11
+
+--- pc-ventas: discos ---
+ Type   Device   Target   Source
+---------------------------------------------------------------------------
+ file   disk     vda      /var/lib/libvirt/images/citelis/pc-ventas.qcow2
+ file   cdrom    sda      -
+

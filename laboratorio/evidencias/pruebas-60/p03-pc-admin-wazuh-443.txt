@@ -1,0 +1,12 @@
+HTTP/1.1 302 Found
+location: /app/login?
+osd-name: srv-wazuh
+x-frame-options: sameorigin
+cache-control: private, no-cache, no-store, must-revalidate
+set-cookie: security_authentication=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Secure; HttpOnly; Path=/
+content-length: 0
+Date: Wed, 02 Dec 2026 03:52:28 GMT
+Connection: keep-alive
+Keep-Alive: timeout=120
+
+RC=0

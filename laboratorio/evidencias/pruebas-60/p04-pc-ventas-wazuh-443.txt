@@ -1,0 +1,2 @@
+nc: connect to 192.168.10.10 port 443 (tcp) timed out: Operation now in progress
+RC=1

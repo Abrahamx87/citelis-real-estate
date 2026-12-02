@@ -57,5 +57,5 @@
 |---|---|---|
 | SSH de `vm-citelis` escucha también en las redes internas | `ufw` inactivo en L1 | Restringirlo a la interfaz hacia L0 después de la evaluación |
 | Panel de OPNsense visible desde toda la LAN | La regla *anti-lockout* lo permite | Riesgo aceptado: exige la contraseña de `root` (aleatoria). El CISO debe registrarlo |
-| Tráfico `srv-citelis` ↔ `srv-wazuh` sin firewall de red | Mismo segmento | `ufw` en cada servidor (Aplicaciones/Infraestructura) |
+| Tráfico `srv-citelis` ↔ `srv-wazuh` sin firewall de red | Mismo segmento | **Mitigado el 2-dic:** `ufw` activo en ambos servidores ([pruebas §5.1](pruebas-y-evidencias.md)) |
 | Sin respaldo de los discos de las máquinas | Pendiente | Decidir con el operador dónde guardarlos (no en la misma laptop de trabajo) |

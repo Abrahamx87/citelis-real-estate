@@ -1,0 +1,4 @@
+# 40-opnsense-citelis.py --verificar contra el firewall REAL (2026-12-01T21:01:07-06:00)
+[2026-12-01T21:01:07-06:00] [40-opnsense-citelis] Verificando configuración activa en root@192.168.58.2:22...
+[2026-12-01T21:01:08-06:00] [40-opnsense-citelis] VERIFICACIÓN OK — interfaces, 5 alias, 10 reglas MVC exactas, sin 'Default allow LAN', anti-lockout, Unbound y DNS.
+rc=0

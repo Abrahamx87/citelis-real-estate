@@ -1,0 +1,4 @@
+=== _cluster/health ===
+{"cluster_name":"wazuh-citelis-idx","status":"green","timed_out":false,"number_of_nodes":1,"number_of_data_nodes":1,"discovered_master":true,"discovered_cluster_manager":true,"active_primary_shards":23,"active_shards":23,"relocating_shards":0,"initializing_shards":0,"unassigned_shards":0,"delayed_unassigned_shards":0,"number_of_pending_tasks":0,"number_of_in_flight_fetch":0,"task_max_waiting_in_queue_millis":0,"active_shards_percent_as_number":100.0}
+=== agent.name en wazuh-alerts-* ===
+{"took":161,"timed_out":false,"_shards":{"total":3,"successful":3,"skipped":0,"failed":0},"hits":{"total":{"value":1093,"relation":"eq"},"max_score":null,"hits":[]},"aggregations":{"agentes":{"doc_count_error_upper_bound":0,"sum_other_doc_count":0,"buckets":[{"key":"srv-wazuh","doc_count":355},{"key":"pc-admin","doc_count":327},{"key":"pc-ventas","doc_count":312},{"key":"srv-citelis","doc_count":99}]}}}

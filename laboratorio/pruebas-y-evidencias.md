@@ -44,17 +44,17 @@ Antes de medir segmentación, el script comprueba que no queda ningún camino pa
 | **P10** | `pc-ventas` → HTTPS a Internet | Conecta | LAN-6 y LAN-7 | `wget --spider -S --timeout=10 https://www.google.com` | `p10-pc-ventas-internet.txt` |
 | **P11 / V1** | Lista de agentes en `srv-wazuh` | `000` + 3 agentes *Active*, 4 entradas exactas | (Wazuh) | `agent_control -l` | `p11-v1-agent-control.txt` |
 
-## 4. Independencia entre proyectos (V1–V9)
+## 4. Verificaciones de aislamiento
 
-La tabla completa, con su estado, está en [wazuh.md §6](wazuh.md#6-verificaciones-de-independencia-qué-se-ejecutó-y-qué-falta). Resumen del 1-dic:
+La tabla completa, con su estado, está en [wazuh.md §6](wazuh.md#6-verificaciones-de-aislamiento). Resumen del 1 y 2 de diciembre.
 
 | ID | Estado | Quién la ejecuta |
 |---|---|---|
 | V1, V4 (huellas), V5 (alerta propia), V6, V8 | ✅ Aprobadas | `60-pruebas-citelis.sh` |
-| V4 (comparación con el otro proyecto), V5 (ausencia en el otro), V2, V3 | ⏳ Pendientes | Operador, cuando ambos proyectos estén arriba |
-| V7, V9 | ⏳ Pendientes | Operador, desde el servidor físico (L0) |
+| V3, V4 (identidades) y V5 (alcance del marcador) | ✅ Aprobadas el 2-dic, 00:05 | Verificación de red y Wazuh |
+| V7 (servidor físico), V9 | ✅ Aprobadas el 2-dic, 00:10 | Claude, desde el servidor físico (L0): solo `22/tcp` y `51820/udp` hacia fuera; reenvío no autorizado bloqueado en ambas direcciones |
 
-El aislamiento de red entre los dos proyectos ya se probó bloqueado **en ambos sentidos** (ver [arquitectura §4](arquitectura.md#4-aislamiento-entre-proyectos)).
+El filtrado del perímetro de Citelis se observó en ambas direcciones. Ver [arquitectura §4](arquitectura.md#4-aislamiento-de-red).
 
 ## 5. Resultado del 1 de diciembre de 2026
 
@@ -74,8 +74,8 @@ Segunda corrida, **21:52–21:53 CST**. Resultado global: **ÉXITO** (precondici
 | P08 | ✅ | `ping` de `srv-citelis` a `pc-admin` bloqueado (rc=1) |
 | P09 | ✅ | `apt-get update` terminó con código 0 (repositorios de Ubuntu 26.04 alcanzados) |
 | P10 | ✅ | `pc-ventas` conectó por HTTPS a Internet |
-| P11 / V1 | ✅ | `000` + `srv-citelis` (001), `pc-ventas` (002), `pc-admin` (003), **todos Active**; 4 entradas; 0 agentes de otros proyectos |
-| V4 | ✅ | Huellas SHA-256 de `client.keys` y de la CA registradas (para comparar con el otro proyecto) |
+| P11 / V1 | ✅ | `000` + `srv-citelis` (001), `pc-ventas` (002), `pc-admin` (003), **todos Active**; 4 entradas |
+| V4 | ✅ | Huellas SHA-256 de `client.keys` y de la CA registradas |
 | V5 | ✅ | Evento benigno `INDEPENDENCIA-CIT-<id>` emitido en `pc-ventas`; apareció en `srv-wazuh` como alerta de la regla **100101**, grupos `local, citelis, independencia`, etiqueta `proyecto=citelis` |
 | V6 | ✅ | Indexer `wazuh-citelis-idx`, estado **green**, 1 nodo; solo agentes de Citelis indexados |
 | V8 | ✅ | `authd` rechazó la contraseña inválida desde `192.168.20.11` (`Invalid password` en `ossec.log`) |
@@ -87,6 +87,19 @@ Segunda corrida, **21:52–21:53 CST**. Resultado global: **ÉXITO** (precondici
 3. **Segunda corrida (21:52):** todo en `OK`.
 
 Antes de estas pruebas hubo un incidente de red en los escritorios; ver [problemas conocidos](problemas-conocidos.md).
+
+### 5.1 Repetición del 2 de diciembre (después del ERP y de `ufw`)
+
+El 2-dic (~02:00 CST) se desplegó el ERP en `srv-citelis` ([apps/erp-desplegado.md](../apps/erp-desplegado.md)) y se activó `ufw` con entrada denegada por defecto en los 4 equipos:
+
+| Equipo | Entradas permitidas |
+|---|---|
+| `srv-citelis` | 22 solo desde `pc-admin`; 443 y 80 desde la LAN |
+| `srv-wazuh` | 1514/1515 desde `srv-citelis` y la LAN; 443 solo desde `pc-admin`; 22 desde `srv-citelis` y `pc-admin` (ruta de operación) |
+| `pc-ventas` | 22 solo desde `pc-admin` (ruta de operación) |
+| `pc-admin` | 22 solo por la interfaz de gestión (`mgmt-citelis`) |
+
+Cada cambio de `ufw` se aplicó con una reversión automática a 5 minutos, que se canceló después de comprobar el acceso. Después se repitió `60-pruebas-citelis.sh` completo (02:07–02:09 CST): **16 precondiciones, TOPO, P01–P10, P11/V1, V4, V5, V6 y V8 en `OK`; código de salida 0.** P07 ya llega al ERP real, no a la página temporal.
 
 ## 6. Dónde queda la evidencia
 
@@ -106,11 +119,11 @@ Cada archivo de evidencia se registra con su SHA-256 en el manifiesto, y se pued
 Para no prometer de más en la defensa:
 
 - **IPv6** y tráfico **UDP** distinto de DNS: no se probaron.
-- **Movimiento lateral dentro de un mismo segmento** (por ejemplo `pc-ventas` ↔ `pc-admin`, o `srv-citelis` ↔ `srv-wazuh`): el firewall de red no lo ve. Depende del filtrado local (`ufw`) de cada equipo.
+- **Movimiento lateral dentro de un mismo segmento** (por ejemplo `pc-ventas` ↔ `pc-admin`, o `srv-citelis` ↔ `srv-wazuh`): el firewall de red no lo ve. Lo cubre el `ufw` de cada equipo (activo desde el 2-dic), pero no hay una prueba automática de ese tráfico en `60-pruebas-citelis.sh`.
 - **Escaneo desde Internet**: no se hizo; solo se razonó por la ausencia de reglas de entrada.
 - **Persistencia tras reinicio completo** de `vm-citelis`: las máquinas no encienden solas ([acceso §4](acceso-y-operacion.md#4-encendido-apagado-y-respaldos)).
 - **Rendimiento y carga**: no se midieron.
-- **ERP, SFTP y portal con WAF**: aún no existen (Aplicaciones).
+- **ERP y SFTP**: tienen sus propias pruebas en [apps/erp-desplegado.md](../apps/erp-desplegado.md) §2, fuera de este script. El **portal con WAF** aún no existe.
 - **Ensayo de ataque del equipo contrario**: pendiente.
 
 ## 8. Cómo repetir las pruebas

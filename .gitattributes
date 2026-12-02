@@ -1,0 +1,5 @@
+# Keep the checked-in bytes reproducible for evidence covered by SHA256SUMS.
+laboratorio/evidencias/fw-citelis/*.txt text eol=lf
+laboratorio/evidencias/pruebas-60/**/*.txt text eol=lf
+laboratorio/evidencias/pruebas-60/**/*.json text eol=lf
+laboratorio/evidencias/pruebas-60/p03-pc-admin-wazuh-443.txt -text !eol

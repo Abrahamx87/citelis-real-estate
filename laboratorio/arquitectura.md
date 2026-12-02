@@ -43,7 +43,7 @@ Hay 12 vCPU de invitados sobre 10 de L1 (sobreasignación 1.2:1, aceptable porqu
 
 ### 2.3 Reserva de L0
 
-L0 se reserva 16 GiB de RAM, 4 hilos (los núcleos 0 y 1) y 40 GiB de disco. Los hilos hermanos de cada núcleo (`n` y `n+12`) se mantienen juntos. `vm-citelis` usa los hilos pares del nodo 0; la otra VM de proyecto, los impares del nodo 1. Así los dos proyectos no compiten por caché ni por memoria.
+L0 se reserva 16 GiB de RAM, 4 hilos (los núcleos 0 y 1) y 40 GiB de disco. Los hilos hermanos de cada núcleo (`n` y `n+12`) se mantienen juntos. `vm-citelis` usa los hilos pares del nodo 0.
 
 ## 3. ¿Por qué KVM anidado y no VirtualBox?
 
@@ -63,18 +63,18 @@ Las tres corridas con KVM confirmaron `uname -m = x86_64`, `/dev/kvm` presente, 
 
 Consecuencias de diseño: todos los dispositivos de los invitados son `virtio` (tarjetas de red, disco), y **no se usa escritorio gráfico en L1**.
 
-## 4. Aislamiento entre proyectos
+## 4. Aislamiento de red
 
-El servidor aloja **dos VMs de proyecto hermanas** (no una dentro de otra): `vm-citelis` (`10.10.1.2/30`) y la de otro proyecto (`10.10.2.2/30`). Cada una cuelga de su propio puente en L0.
+vm-citelis (10.10.1.2/30) se conecta mediante un puente dedicado en L0.
 
 | Control en L0 | Efecto |
 |---|---|
-| `nftables` con política de reenvío `DROP` entre `10.10.1.0/30` y `10.10.2.0/30` | Las dos VMs de proyecto no se ven entre sí |
-| Bloqueo hacia cualquier red privada (RFC 1918) ajena y hacia el servicio de metadatos | Una VM de proyecto no alcanza redes que no son suyas |
-| WireGuard con un *peer* por persona; el perfil de Citelis solo enruta a `10.10.1.2/32` | Un integrante de Citelis no llega a la otra VM aunque lo intente |
+| nftables con política de reenvío DROP en el perímetro de Citelis | Bloquea los flujos sin autorización explícita |
+| Bloqueo hacia cualquier red privada (RFC 1918) ajena y hacia el servicio de metadatos | vm-citelis solo alcanza las redes privadas autorizadas |
+| WireGuard con un *peer* por persona; el perfil de Citelis solo enruta a `10.10.1.2/32` | El perfil anuncia únicamente la ruta de administración de Citelis |
 | SSH solo por llave y WireGuard en `UDP/51820`; nada más expuesto en Internet | Superficie pública mínima |
 
-La prueba de aislamiento bloqueó el tráfico entre las dos VMs **en ambos sentidos** (1-dic, ~19:06). Las verificaciones completas V3, V7 y V9 (ver [pruebas §4](pruebas-y-evidencias.md#4-independencia-entre-proyectos-v1v9)) las corre el operador desde L0.
+La prueba del 1-dic (~19:06) comprobó el bloqueo en ambas direcciones. El 2-dic se verificaron el filtrado de puertos de Wazuh (V3), la exposición pública (V7) y el bloqueo del reenvío no autorizado (V9). Ver [pruebas §4](pruebas-y-evidencias.md#4-verificaciones-de-aislamiento).
 
 ## 5. Decisiones de diseño y su motivo
 
@@ -87,6 +87,6 @@ La prueba de aislamiento bloqueó el tráfico entre las dos VMs **en ambos senti
 | D5 | Imágenes **cloud** + **cloud-init** (NoCloud) | `virt-customize`/libguestfs falla con el kernel de Ubuntu 26.04 | Cada VM arranca con una «semilla» (ISO pequeña) que se **retira** al terminar |
 | D6 | **Aprovisionamiento temporal** (`prov-citelis`, `192.168.58.0/24`) y retirada verificada | Se necesita SSH para instalar, pero no debe quedar un acceso paralelo que salte el firewall al medir | Antes de medir, el script de pruebas **aborta** si queda cualquier acceso temporal |
 | D7 | Operación **solo por `mgmt-citelis` → `pc-admin`** | Refleja la política real: se administra desde la estación de administración, atravesando las reglas del firewall | Desde `pc-admin` se salta a `srv-citelis` (regla LAN-1) y de ahí a `srv-wazuh` |
-| D8 | **Wazuh todo-en-uno propio** (`wazuh-install.sh -a`) | Requisito explícito: ningún agente de un proyecto visible al SIEM de otro | Nunca se usa `-o` ni se copian certificados entre proyectos |
+| D8 | **Wazuh todo-en-uno propio** (`wazuh-install.sh -a`) | Registrar solo agentes autorizados de Citelis | Generar las credenciales y los certificados para esta instalación |
 | D9 | **Sin exposición pública** de dashboards, bases de datos ni consolas | Reducir superficie; es un laboratorio con un equipo atacante | Acceso por WireGuard + túneles `ssh -L` |
 | D10 | **Contraseñas fuera del repositorio** y fuera de las líneas de comando | El repositorio es público; los argumentos de un proceso son visibles | Se leen de archivos 600 y se pasan por entrada estándar |

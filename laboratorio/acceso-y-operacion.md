@@ -136,7 +136,7 @@ Apagar `srv-wazuh` sin apagado ordenado puede dejar el *indexer* en estado incon
 |---|---|
 | Entrar o modificar el servidor físico (L0) | Es exclusivo del operador; protege el aislamiento y el acceso de todos |
 | Crear recursos en la cuenta de Scaleway (IP flotante, almacenamiento, licencias) | Genera cargos adicionales |
-| Instalar Wazuh con `-o`, o copiar certificados/`wazuh-install-files.tar` entre proyectos | Rompe la independencia del SIEM |
+| Sobrescribir Wazuh con -o o reutilizar sus certificados y archivos de instalación | Rompe la independencia del SIEM |
 | Conectar `red-servidores` o `red-lan` a una IP de L1 | Permitiría saltar el firewall y haría inválidas las pruebas |
 | Habilitar `ip_forward` en `pc-admin` | Convertiría la red de gestión en un puente hacia la LAN |
 | Abrir dashboards, bases de datos o consolas a Internet | Todo acceso es por WireGuard + SSH |

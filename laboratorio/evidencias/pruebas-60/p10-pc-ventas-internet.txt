@@ -1,0 +1,25 @@
+Spider mode enabled. Check if remote file exists.
+--2026-12-01 21:52:57--  https://www.google.com/
+Resolving www.google.com (www.google.com)... 142.251.151.119, 142.251.152.119, 142.251.155.119, ...
+Connecting to www.google.com (www.google.com)|142.251.151.119|:443... connected.
+HTTP request sent, awaiting response... 
+  HTTP/1.1 200 OK
+  Content-Type: text/html; charset=ISO-8859-1
+  Content-Security-Policy-Report-Only: object-src 'none';base-uri 'self';script-src 'nonce-E9ob9gGJGojbXG5vwEA8DQ' 'strict-dynamic' 'report-sample' 'unsafe-eval' 'unsafe-inline' https: http:;report-uri https://csp.withgoogle.com/csp/gws/other-hp
+  Accept-CH: Sec-CH-Prefers-Color-Scheme
+  P3P: CP="This is not a P3P policy! See g.co/p3phelp for more info."
+  Date: Wed, 02 Dec 2026 03:52:58 GMT
+  Server: gws
+  X-XSS-Protection: 0
+  X-Frame-Options: SAMEORIGIN
+  Expires: Wed, 02 Dec 2026 03:52:58 GMT
+  Cache-Control: private
+  Set-Cookie: AEC=Aaa9EJobnQNpY8aoMZawKWMDF-8htxoET-vYpaiU9HvD4iv3i-Ujsv2hDw; expires=Mon, 31-May-2027 03:52:58 GMT; path=/; domain=.google.com; Secure; HttpOnly; SameSite=lax
+  Set-Cookie: __Secure-ENID=CpACCAISwgEBY3DFeirQ_o3iu_RYNNoaxEYAtXAOU-LcFflME1Dw2o0Sr4zU-v8906z2wLj3N-ncDaiRSocLuV4Zn6OYbHFATEyPGKZeFgz6aDi12Okak8pJGXe9zzI4pSY_NWdW7aPsy1VRq5sPLgBUmnDNEzPFokyEmx6xyNWfNEbr8Deei5YNsSQzqLkJ2s3GWaCyW07ib0wRPZqx3RqA1FW0quLiYWxDQ132a4T-GmnwmtkuFk4o6yrK4p0M26EQ1lg4gqHM-ygCMkUB-wj8ajAiIJDHugEi7r4g5pT1WWx8NYT-d1915zs-IgxiEgKlnGoJ2iIIe6Ql9wYQoaliKCyjo5mlnCZwSFYLL9_xfws; expires=Sat, 01-Jan-2028 20:11:16 GMT; path=/; domain=.google.com; Secure; HttpOnly; SameSite=lax
+  Transfer-Encoding: chunked
+  Alt-Svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+Length: unspecified [text/html]
+Remote file exists and could contain further links,
+but recursion is disabled -- not retrieving.
+
+RC=0

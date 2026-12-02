@@ -1,0 +1,5 @@
+2026/12/01 21:53:45 agent-auth: INFO: Started (pid: 6396).
+2026/12/01 21:53:45 agent-auth: INFO: Requesting a key from server: 192.168.10.10
+2026/12/01 21:53:45 agent-auth: INFO: Using agent name as: test-rechazo-v8
+2026/12/01 21:53:45 agent-auth: INFO: Waiting for server reply
+2026/12/01 21:53:45 agent-auth: ERROR: Invalid password. Unable to add agent (from manager)

@@ -1,0 +1,2 @@
+Connection to 192.168.10.20 22 port [tcp/ssh] succeeded!
+RC=0

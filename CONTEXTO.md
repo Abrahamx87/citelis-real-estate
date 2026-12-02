@@ -36,7 +36,7 @@ El laboratorio vigente corre en un servidor Scaleway Elastic Metal, dentro de un
 - **No usamos router casero.** La red interna se virtualiza con **KVM/libvirt** (en el primer montaje, en la laptop, se usó VirtualBox) y un firewall virtual (OPNsense 26.7) que separa los segmentos.
 - **Nube:** Cloudflare para el WAF (plan gratuito: ruleset administrado gratuito, reglas personalizadas y una regla de rate limiting). Necesita un dominio propio. Dominio: **[definir]**
 - **El laboratorio completo corre en UNA sola VM de proyecto** (`vm-citelis`, 48 GiB, 10 vCPU, 300 GiB) alojada en el servidor Scaleway; no hace falta una computadora anfitriona local. Cada integrante entra por **WireGuard + SSH** ([acceso y operación](laboratorio/acceso-y-operacion.md)). La laptop de Abraham fue el anfitrión del primer montaje (histórico, ya desmontado). Los demás prueban sus configuraciones en máquinas virtuales propias y luego las replican en el laboratorio.
-- ERP: **Dolibarr** (lo que Aplicaciones está preparando, ver [apps/servidor.md](apps/servidor.md)); **confirmar con el equipo**.
+- ERP: **Dolibarr 24.0.2**, desplegado en `srv-citelis` el 2-dic (ver [apps/erp-desplegado.md](apps/erp-desplegado.md)); preparación original en [apps/servidor.md](apps/servidor.md).
 
 ## 5. Datos de la red (vigentes en Scaleway; las IPs de los dos segmentos no cambiaron)
 | Segmento | Red virtual (libvirt) | Red |

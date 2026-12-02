@@ -121,7 +121,7 @@ Leer como «origen → destino». ✅ permitido · ❌ bloqueado · ➖ no pasa 
 
 Puntos finos para defender:
 
-1. **Los dos servidores comparten segmento**, así que el tráfico entre `srv-citelis` y `srv-wazuh` (incluidos los agentes 1514/1515 de `srv-citelis`) **no atraviesa el firewall**. La protección ahí es el filtrado local de cada servidor (`ufw`), que Aplicaciones debe definir.
+1. **Los dos servidores comparten segmento**, así que el tráfico entre `srv-citelis` y `srv-wazuh` (incluidos los agentes 1514/1515 de `srv-citelis`) **no atraviesa el firewall**. La protección ahí es el filtrado local de cada servidor (`ufw`), activo desde el 2-dic ([pruebas §5.1](pruebas-y-evidencias.md)).
 2. `pc-admin` tiene dos tarjetas pero **no enruta** (`ip_forward=0`): la red de gestión no se convierte en un puente hacia la LAN.
 3. «Bloqueado» en las pruebas significa que el comando **se ejecutó y el destino no respondió** (código de salida de comando). Un fallo de SSH, de transporte o «comando no encontrado» **no cuenta como bloqueado** ([pruebas §1](pruebas-y-evidencias.md#1-cómo-se-decide-que-una-prueba-pasa)).
 

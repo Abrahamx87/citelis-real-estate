@@ -1,0 +1,81 @@
+OK     SSH al firewall y hostname — fw-citelis.internal
+--- interfaces ---
+vtnet0 192.168.122.230
+vtnet1 192.168.10.1
+vtnet2 192.168.20.1
+vtnet3 192.168.58.2
+OK     vtnet1 SERVIDORES = 192.168.10.1 
+OK     vtnet2 LAN = 192.168.20.1 
+OK     vtnet3 PROV = 192.168.58.2 
+OK     vtnet0 WAN por DHCP en 192.168.122.0/24 — 192.168.122.230
+--- ruta por defecto ---
+default            192.168.122.1      UGS          vtnet0
+OK     ruta por defecto por vtnet0 vía 192.168.122.1 
+OK     salida a Internet (ping 1.1.1.1) 
+OK     Unbound responde en 192.168.20.1 — 104.20.23.154 172.66.147.243
+OK     Unbound responde en 192.168.10.1 — 172.66.147.243 104.20.23.154
+--- pf (vtnet1/vtnet2) ---
+block drop in log on vtnet2 inet6 from fe80::5054:ff:fec1:2001 to any
+pass in log quick on vtnet2 proto tcp from any to (self) port = ssh flags S/SA keep state label "60533d555322b9f6a009f71c1c471480"
+pass in log quick on vtnet2 proto tcp from any to (self) port = http flags S/SA keep state label "01e83daa25c4483dee217a7ecd7c9a88"
+pass in log quick on vtnet2 proto tcp from any to (self) port = https flags S/SA keep state label "3345e04986bd5750d23b77cbbb21271f"
+pass in quick on vtnet2 inet proto tcp from <PC_ADMIN> to <SRV_CITELIS> port = ssh flags S/SA keep state label "905ce08c-8b54-576b-89f4-cd0cbb12158a"
+pass in quick on vtnet2 inet proto tcp from <PC_ADMIN> to <SRV_WAZUH> port = https flags S/SA keep state label "6f7a3ab7-ffe3-51c1-81ad-d2a3a373ff8b"
+pass in quick on vtnet2 inet proto tcp from (vtnet2:network) to <SRV_CITELIS> port = https flags S/SA keep state label "eca1dccd-2fd5-507d-94d3-63f5956e95b6"
+pass in quick on vtnet2 inet proto tcp from (vtnet2:network) to <SRV_WAZUH> port = 1514 flags S/SA keep state label "3c6520a1-ab1d-566a-b215-fd61b8e15e1e"
+pass in quick on vtnet2 inet proto tcp from (vtnet2:network) to <SRV_WAZUH> port = 1515 flags S/SA keep state label "3c6520a1-ab1d-566a-b215-fd61b8e15e1e"
+block drop in quick on vtnet2 inet from (vtnet2:network) to (vtnet1:network) label "6c0e52d1-c6b9-55e9-8b1a-35b991b4cc1c"
+pass in quick on vtnet2 inet proto tcp from (vtnet2:network) to (self) port = domain flags S/SA keep state label "b5006ee5-0051-5cd7-8f4f-adf0452eea85"
+pass in quick on vtnet2 inet proto udp from (vtnet2:network) to (self) port = domain keep state label "b5006ee5-0051-5cd7-8f4f-adf0452eea85"
+pass in quick on vtnet2 inet proto tcp from (vtnet2:network) to any port = http flags S/SA keep state label "8b361b7f-4535-55a2-b289-5a0f95e5fabf"
+pass in quick on vtnet2 inet proto tcp from (vtnet2:network) to any port = https flags S/SA keep state label "8b361b7f-4535-55a2-b289-5a0f95e5fabf"
+block drop in quick on vtnet1 inet from (vtnet1:network) to (vtnet2:network) label "c1e619ba-36d5-59e4-ae80-a371ba2bf8a1"
+pass in quick on vtnet1 inet proto tcp from (vtnet1:network) to (self) port = domain flags S/SA keep state label "f3744558-b276-5ec8-8f3c-b7cc137afa69"
+pass in quick on vtnet1 inet proto udp from (vtnet1:network) to (self) port = domain keep state label "f3744558-b276-5ec8-8f3c-b7cc137afa69"
+pass in quick on vtnet1 inet proto tcp from (vtnet1:network) to any port = http flags S/SA keep state label "0466a6ed-75d4-52de-a1cc-8693ccc9b8f1"
+pass in quick on vtnet1 inet proto tcp from (vtnet1:network) to any port = https flags S/SA keep state label "0466a6ed-75d4-52de-a1cc-8693ccc9b8f1"
+OK     pf en vivo: LAN-1 (pass lan) — 1 línea(s)
+OK     pf en vivo: LAN-2 (pass lan) — 1 línea(s)
+OK     pf en vivo: LAN-3 (pass lan) — 1 línea(s)
+OK     pf en vivo: LAN-4 (pass lan) — 2 línea(s)
+OK     pf en vivo: LAN-5 (block lan) — 1 línea(s)
+OK     pf en vivo: LAN-6 (pass lan) — 2 línea(s)
+OK     pf en vivo: LAN-7 (pass lan) — 2 línea(s)
+OK     pf en vivo: SRV-1 (block opt1) — 1 línea(s)
+OK     pf en vivo: SRV-2 (pass opt1) — 2 línea(s)
+OK     pf en vivo: SRV-3 (pass opt1) — 2 línea(s)
+OK     no queda ninguna regla «pass any» en LAN ni SERVIDORES (Default allow LAN) 
+OK     WAN sin reglas de entrada salvo el cliente DHCP automático — 2 regla(s) de entrada en WAN, todas DHCP
+--- sockstat -4 -l ---
+USER    COMMAND      PID FD PROTO LOCAL ADDRESS         FOREIGN ADDRESS      
+root    ntpd       57656 21 udp4  *:123                 *:*                  
+root    ntpd       57656 23 udp4  192.168.122.230:123   *:*                  
+root    ntpd       57656 24 udp4  192.168.10.1:123      *:*                  
+root    ntpd       57656 25 udp4  192.168.20.1:123      *:*                  
+root    ntpd       57656 27 udp4  192.168.58.2:123      *:*                  
+root    ntpd       57656 30 udp4  127.0.0.1:123         *:*                  
+unbound unbound    14587  5 udp4  127.0.0.1:53          *:*                  
+unbound unbound    14587  6 tcp4  127.0.0.1:53          *:*                  
+unbound unbound    14587 11 udp4  192.168.20.1:53       *:*                  
+unbound unbound    14587 12 tcp4  192.168.20.1:53       *:*                  
+unbound unbound    14587 15 udp4  192.168.10.1:53       *:*                  
+unbound unbound    14587 16 tcp4  192.168.10.1:53       *:*                  
+unbound unbound    14587 17 udp4  127.0.0.1:53          *:*                  
+unbound unbound    14587 18 tcp4  127.0.0.1:53          *:*                  
+unbound unbound    14587 23 udp4  192.168.20.1:53       *:*                  
+unbound unbound    14587 24 tcp4  192.168.20.1:53       *:*                  
+unbound unbound    14587 27 udp4  192.168.10.1:53       *:*                  
+unbound unbound    14587 28 tcp4  192.168.10.1:53       *:*                  
+unbound unbound    14587 29 tcp4  127.0.0.1:953         *:*                  
+root    lighttpd   98161  7 tcp4  127.0.0.1:443         *:*                  
+root    lighttpd   98161 10 tcp4  192.168.20.1:443      *:*                  
+root    lighttpd   98161 12 tcp4  127.0.0.1:80          *:*                  
+root    lighttpd   98161 15 tcp4  192.168.20.1:80       *:*                  
+root    sshd       79125  6 tcp4  192.168.58.2:22       *:*                  
+root    sshd       79125  9 tcp4  127.0.0.1:22          *:*
+OK     sshd solo en PROV (192.168.58.2) y loopback — 127.0.0.1,192.168.58.2
+OK     GUI (443) solo en LAN (192.168.20.1) y loopback — 127.0.0.1,192.168.20.1
+OK     Unbound (53) solo en SERVIDORES, LAN y loopback — 127.0.0.1,192.168.10.1,192.168.20.1
+OK     sin servidor DHCP (puerto 67) en el firewall 
+
+RESUMEN: 25 OK, 0 FALLA

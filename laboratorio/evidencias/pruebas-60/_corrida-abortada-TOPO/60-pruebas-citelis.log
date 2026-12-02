@@ -1,0 +1,20 @@
+[2026-12-01T21:50:33-06:00] [60-pruebas-citelis] === 0/4 Topología real y PRECONDICIÓN: sin acceso de aprovisionamiento (B1) ===
+PRE-NIC-fw-citelis | OK     | 2026-12-02T03:50:34+00:00 | fw-citelis sin interfaz en prov-citelis
+PRE-SEMILLA-fw-citelis | OK     | 2026-12-02T03:50:34+00:00 | fw-citelis sin semilla cloud-init
+PRE-NIC-srv-wazuh | OK     | 2026-12-02T03:50:34+00:00 | srv-wazuh sin interfaz en prov-citelis
+PRE-SEMILLA-srv-wazuh | OK     | 2026-12-02T03:50:34+00:00 | srv-wazuh sin semilla cloud-init
+PRE-NIC-srv-citelis | OK     | 2026-12-02T03:50:34+00:00 | srv-citelis sin interfaz en prov-citelis
+PRE-SEMILLA-srv-citelis | OK     | 2026-12-02T03:50:34+00:00 | srv-citelis sin semilla cloud-init
+PRE-NIC-pc-admin | OK     | 2026-12-02T03:50:34+00:00 | pc-admin sin interfaz en prov-citelis
+PRE-SEMILLA-pc-admin | OK     | 2026-12-02T03:50:34+00:00 | pc-admin sin semilla cloud-init
+PRE-NIC-pc-ventas | OK     | 2026-12-02T03:50:34+00:00 | pc-ventas sin interfaz en prov-citelis
+PRE-SEMILLA-pc-ventas | OK     | 2026-12-02T03:50:34+00:00 | pc-ventas sin semilla cloud-init
+PRE-RED-PROV | OK     | 2026-12-02T03:50:35+00:00 | la red prov-citelis está inactiva o no existe
+PRE-IP-fw-citelis | OK     | 2026-12-02T03:50:37+00:00 | 192.168.58.2:22 (prov) no alcanzable desde L1
+PRE-IP-srv-wazuh | OK     | 2026-12-02T03:50:39+00:00 | 192.168.58.10:22 (prov) no alcanzable desde L1
+PRE-IP-srv-citelis | OK     | 2026-12-02T03:50:41+00:00 | 192.168.58.20:22 (prov) no alcanzable desde L1
+PRE-IP-pc-admin | OK     | 2026-12-02T03:50:43+00:00 | 192.168.58.30:22 (prov) no alcanzable desde L1
+PRE-IP-pc-ventas | OK     | 2026-12-02T03:50:45+00:00 | 192.168.58.31:22 (prov) no alcanzable desde L1
+TOPO       | FAIL   | 2026-12-02T03:50:45+00:00 | mgmt-citelis aparece 2 veces (debe ser 1, en pc-admin)
+[2026-12-01T21:50:45-06:00] [60-pruebas-citelis] ABORTADO: quedan 1 accesos de aprovisionamiento o una topología incorrecta. No se mide segmentación.
+[2026-12-01T21:50:45-06:00] [60-pruebas-citelis] Ejecuta 'sudo ./30-redes-y-vms.sh --retirar-prov' y vuelve a correr este script.
